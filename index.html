@@ -400,6 +400,20 @@
       line-height: 1.7;
       color: var(--ink);
       white-space: pre-line;
+      min-height: 180px;
+    }
+
+    .letter-body.typing::after {
+      content: '|';
+      display: inline-block;
+      margin-left: 2px;
+      color: #6e1714;
+      animation: caretBlink 0.85s steps(1, end) infinite;
+    }
+
+    @keyframes caretBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
     }
 
     .letter-signature {
@@ -450,7 +464,7 @@
     /* Container penempatan bunga dari ZIP di sisi kanan bawah */
     .flowers-wrap {
       position: fixed;
-      right: 22vw;
+      right: 20vw;
       bottom: 2vh;
       z-index: 22;
       opacity: 0;
@@ -465,7 +479,7 @@
 
     .flowers-wrap .flowers {
       position: relative;
-      transform: scale(0.55);
+      transform: scale(0.88);
       transform-origin: bottom center;
     }
 
@@ -1704,8 +1718,13 @@ body {
         bottom: 1vh;
         transform: translateX(50%);
       }
+      .flowers-wrap {
+        right: 50%;
+        bottom: 1vh;
+        transform: translateX(50%);
+      }
       .flowers-wrap .flowers {
-        transform: scale(0.42);
+        transform: scale(0.68);
       }
     }
   </style>
@@ -1756,11 +1775,11 @@ body {
     <div id="letterStack" class="letter-stack">
       <article id="parchment" class="parchment" aria-hidden="true">
         <h2 id="letterTitle" class="letter-title">Untuk Jiwa yang Istimewa</h2>
-        <div id="letterBody" class="letter-body">Di bawah langit malam yang dipenuhi bintang, aku ingin menitipkan sebaris pesan sederhana namun tulus untukmu.
+        <div id="letterBody" class="letter-body" data-full-text="Di bawah langit malam yang dipenuhi bintang, aku ingin menitipkan sebaris pesan sederhana namun tulus untukmu.
 
 Terima kasih telah hadir dan membawa cahaya hangat di hari-hari yang mungkin terkadang terasa berat. Setiap langkah kecilmu, senyumanmu, dan ketabahanmu adalah keajaiban yang begitu berarti.
 
-Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah karena ada kamu di dalamnya. Semoga setiap harapan baik yang kamu simpan perlahan menemukan jalannya untuk menjadi nyata.</div>
+Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah karena ada kamu di dalamnya. Semoga setiap harapan baik yang kamu simpan perlahan menemukan jalannya untuk menjadi nyata."></div>
         <div id="letterSignature" class="letter-signature">— Dengan penuh kehangatan</div>
 
         <div class="letter-controls">
@@ -2154,17 +2173,83 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
     const roseContainer = document.getElementById('roseContainer');
     const dragonFlyer = document.getElementById('dragonFlyer');
 
+    const letterBodyEl = document.getElementById('letterBody');
+    const fullLetterText = letterBodyEl ? (letterBodyEl.getAttribute('data-full-text') || letterBodyEl.textContent) : '';
+
     let isLetterOpen = false;
     let isCollected = false;
     let sprinkleInterval = null;
     let collectBtnTimer = null;
+    let typingTimer = null;
     let openTimers = [];
+
+    function clearTypingTimer() {
+      if (typingTimer) {
+        clearTimeout(typingTimer);
+        typingTimer = null;
+      }
+      if (letterBodyEl) {
+        letterBodyEl.classList.remove('typing');
+      }
+    }
 
     function clearOpenTimers() {
       openTimers.forEach((id) => clearTimeout(id));
       openTimers = [];
       clearTimeout(collectBtnTimer);
       collectBtnTimer = null;
+      clearTypingTimer();
+    }
+
+    function startHumanReadingTypewriter(text, onComplete) {
+      clearTypingTimer();
+      if (!letterBodyEl) {
+        if (typeof onComplete === 'function') onComplete();
+        return;
+      }
+
+      letterBodyEl.textContent = '';
+      letterBodyEl.classList.add('typing');
+
+      let idx = 0;
+      const len = text.length;
+
+      function step() {
+        if (!isLetterOpen) {
+          clearTypingTimer();
+          return;
+        }
+
+        if (idx >= len) {
+          clearTypingTimer();
+          if (typeof onComplete === 'function') onComplete();
+          return;
+        }
+
+        const ch = text[idx];
+        letterBodyEl.textContent += ch;
+        idx++;
+
+        // Pertahankan posisi scroll di bagian bawah jika konten mengetik ke bawah
+        parchment.scrollTop = parchment.scrollHeight;
+
+        // Kecepatan baca manusia normal (~220-240 kata/menit -> rata-rata ~48-55 ms/karakter)
+        // dengan jeda alami pada tanda baca agar terasa seperti sedang membaca kalimat
+        let delay = 46 + Math.floor(Math.random() * 24);
+        if (ch === ',') {
+          delay = 170;
+        } else if (ch === '.' || ch === '!' || ch === '?') {
+          delay = 340;
+        } else if (ch === '\\n') {
+          delay = (text[idx] === '\\n') ? 420 : 140;
+        } else if (ch === ' ') {
+          delay = 35 + Math.floor(Math.random() * 20);
+        }
+
+        typingTimer = setTimeout(step, delay);
+      }
+
+      typingTimer = setTimeout(step, 260);
     }
 
     function spawnBurstAt(cx, cy, count = 24) {
@@ -2255,6 +2340,7 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
       if (isLetterOpen) return;
       clearOpenTimers();
       clearInterval(sprinkleInterval);
+      btnCollect.classList.remove('show');
 
       envelopeWrapper.classList.remove('floating');
       envelopeWrapper.classList.add('hidden-for-open');
@@ -2266,9 +2352,13 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
       spawnSprinkleBurst(22);
       sprinkleInterval = setInterval(() => spawnSprinkleBurst(3), 420);
 
-      collectBtnTimer = setTimeout(() => {
-        btnCollect.classList.add('show');
-      }, 5000);
+      startHumanReadingTypewriter(fullLetterText, () => {
+        collectBtnTimer = setTimeout(() => {
+          if (isLetterOpen && !isCollected) {
+            btnCollect.classList.add('show');
+          }
+        }, 600);
+      });
     }
 
     btnOpen.addEventListener('click', () => {
