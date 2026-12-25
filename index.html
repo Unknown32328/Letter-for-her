@@ -27,7 +27,8 @@
       height: 100%;
       overflow: hidden;
       background:
-        radial-gradient(circle at 50% 42%, rgba(232, 195, 122, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 74% 48%, rgba(226, 232, 240, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 50% 42%, rgba(232, 195, 122, 0.14) 0%, transparent 48%),
         radial-gradient(circle at 50% 35%, #2f2152 0%, #17102c 50%, #090612 100%);
       font-family: Georgia, "Times New Roman", serif;
       color: var(--gold-light);
@@ -399,7 +400,6 @@
       line-height: 1.7;
       color: var(--ink);
       white-space: pre-line;
-      outline: none;
     }
 
     .letter-signature {
@@ -411,29 +411,22 @@
     }
 
     .letter-controls {
-      margin-top: 22px;
+      margin-top: 20px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
       justify-content: flex-end;
-    }
-
-    .btn-parchment {
-      font-family: Georgia, serif;
-      font-size: 14px;
-      padding: 7px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(110, 23, 20, 0.45);
-      background: rgba(110, 23, 20, 0.08);
-      color: #6e1714;
-      cursor: pointer;
     }
 
     .btn-collect {
       display: none;
-      background: linear-gradient(135deg, #0f766e, #115e59);
-      color: #ccfbf1;
-      border-color: #5eead4;
+      font-family: Georgia, serif;
+      font-size: 14px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: linear-gradient(135deg, #334155, #0f172a);
+      color: #f8fafc;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(226, 232, 240, 0.35);
     }
 
     .btn-collect.show {
@@ -455,14 +448,14 @@
     }
 
     /* ==========================================
-       FLOWERS: Struktur Lengkap & Animasi grow-ans
+       FLOWERS: Lebat, Rapat & Besar
        ========================================== */
     .flowers-panel {
       position: fixed;
       right: 1vw;
-      bottom: 4vh;
-      width: min(56vw, 660px);
-      height: min(86vh, 720px);
+      bottom: 2vh;
+      width: min(58vw, 700px);
+      height: min(90vh, 760px);
       z-index: 25;
       opacity: 0;
       pointer-events: none;
@@ -470,6 +463,7 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
+      filter: drop-shadow(0 0 26px rgba(255, 255, 255, 0.35));
     }
 
     .flowers-panel.show {
@@ -478,10 +472,10 @@
 
     .flowers {
       position: relative;
-      transform: scale(1.18);
+      transform: scale(1.26);
       transform-origin: bottom center;
-      width: 560px;
-      height: 560px;
+      width: 600px;
+      height: 600px;
     }
 
     .flowers-panel:not(.bloom-ready) .grow-ans,
@@ -508,18 +502,20 @@
       position: absolute;
       bottom: 10vmin;
       transform-origin: bottom center;
-      z-index: 10;
+      z-index: 12;
       --fl-speed: 0.8s;
     }
 
+    /* Rapat ke tengah tanpa celah kosong */
     .flower--1 {
       left: 50%;
       transform: translateX(-50%);
+      z-index: 16;
       animation: moving-flower-1 4s ease-in-out infinite;
     }
 
     .flower--1 .flower__line {
-      height: 52vmin;
+      height: 54vmin;
       animation-delay: 0.3s;
     }
 
@@ -531,13 +527,14 @@
     .flower--1 .flower__line__leaf--6 { animation: blooming-leaf-left var(--fl-speed) 2.0s backwards; }
 
     .flower--2 {
-      left: 50%;
-      transform: translateX(-50%) rotate(22deg);
+      left: 44%;
+      transform: translateX(-50%) rotate(11deg) scale(0.92);
+      z-index: 14;
       animation: moving-flower-2 4s ease-in-out infinite;
     }
 
     .flower--2 .flower__line {
-      height: 40vmin;
+      height: 41vmin;
       animation-delay: 0.6s;
     }
 
@@ -547,13 +544,14 @@
     .flower--2 .flower__line__leaf--4 { animation: blooming-leaf-left var(--fl-speed) 1.3s backwards; }
 
     .flower--3 {
-      left: 50%;
-      transform: translateX(-50%) rotate(-24deg);
+      left: 56%;
+      transform: translateX(-50%) rotate(-12deg) scale(0.9);
+      z-index: 15;
       animation: moving-flower-3 4s ease-in-out infinite;
     }
 
     .flower--3 .flower__line {
-      height: 36vmin;
+      height: 37vmin;
       animation-delay: 0.9s;
     }
 
@@ -577,37 +575,37 @@
       left: 0;
       top: 0;
       transform: translate(-50%, -100%);
-      width: 8vmin;
-      height: 8vmin;
-      background-color: #6bf0ff;
-      filter: blur(10vmin);
+      width: 9vmin;
+      height: 9vmin;
+      background-color: #ffffff;
+      filter: blur(8vmin);
     }
 
     .flower__leaf {
       position: absolute;
       bottom: 0;
       left: 50%;
-      width: 8vmin;
-      height: 11vmin;
+      width: 8.5vmin;
+      height: 11.5vmin;
       border-radius: 51% 49% 47% 53% / 44% 45% 55% 69%;
-      background-color: #a7ffee;
-      background-image: linear-gradient(to top, #54b8aa, #a7ffee);
+      background-color: #ffffff;
+      background-image: radial-gradient(circle at 50% 25%, #ffffff 0%, #f1f5f9 65%, #cbd5e1 100%);
       transform-origin: bottom center;
-      opacity: 0.9;
-      box-shadow: inset 0 0 2vmin rgba(255, 255, 255, 0.5);
+      opacity: 0.96;
+      box-shadow: inset 0 0 2vmin rgba(255, 255, 255, 0.65), 0 0 14px rgba(255, 255, 255, 0.5);
     }
 
     .flower__leaf--1 { transform: translate(-10%, 1%) rotateY(40deg) rotateX(-50deg); }
     .flower__leaf--2 { transform: translate(-50%, -4%) rotateX(40deg) rotateY(-10deg); }
     .flower__leaf--3 { transform: translate(-80%, -5%) rotateY(40deg) rotateX(10deg); }
     .flower__leaf--4 {
-      width: 8vmin;
-      height: 8vmin;
+      width: 8.5vmin;
+      height: 8.5vmin;
       transform: translate(-50%, -18%) rotate(15deg);
       border-radius: 4vmin 4vmin 4vmin 0;
-      background-image: linear-gradient(to top, #14757a, #39c6d6);
+      background-image: linear-gradient(to top, #94a3b8, #f8fafc);
       z-index: 1;
-      opacity: 0.9;
+      opacity: 0.95;
     }
 
     .flower__white-circle {
@@ -618,6 +616,7 @@
       height: 4vmin;
       border-radius: 50%;
       background-color: #fff;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.9);
     }
 
     .flower__white-circle::after {
@@ -634,17 +633,17 @@
 
     .flower__line {
       height: 48vmin;
-      width: 1.5vmin;
-      background-image: linear-gradient(to left, rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)),
-        linear-gradient(to top, transparent 10%, #14757a, #39c6d6);
-      box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5);
+      width: 1.6vmin;
+      background-image: linear-gradient(to left, rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.35)),
+        linear-gradient(to top, transparent 10%, #475569, #e2e8f0, #ffffff);
+      box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.45);
       animation: grow-flower-tree 4s backwards;
       margin: 0 auto;
       position: relative;
     }
 
     .flower__line__leaf {
-      --w: 7vmin;
+      --w: 7.5vmin;
       --h: calc(var(--w) + 2vmin);
       position: absolute;
       top: 20%;
@@ -653,7 +652,7 @@
       height: var(--h);
       border-top-right-radius: var(--h);
       border-bottom-left-radius: var(--h);
-      background-image: linear-gradient(to top, rgba(20, 117, 122, 0.4), #39c6d6);
+      background-image: linear-gradient(to top, rgba(71, 85, 105, 0.55), #cbd5e1, #f8fafc);
     }
 
     .flower__line__leaf--1 { transform: rotate(70deg) rotateY(30deg); }
@@ -675,14 +674,14 @@
       position: absolute;
       bottom: 0;
       left: 50%;
-      width: 1vmin;
-      height: 1vmin;
+      width: 1.1vmin;
+      height: 1.1vmin;
       border-radius: 50%;
       filter: blur(0.2vmin);
       animation: light-ans 4s linear infinite backwards;
     }
 
-    .flower__light:nth-child(odd) { background-color: #a7ffee; }
+    .flower__light:nth-child(odd) { background-color: #ffffff; }
     .flower__light:nth-child(even) { background-color: #ffeb12; }
     .flower__light--1 { left: -2vmin; animation-delay: 1s; }
     .flower__light--2 { left: 3vmin; animation-delay: 0.5s; }
@@ -696,12 +695,12 @@
     .flower__g-long {
       --w: 2vmin;
       --h: 24vmin;
-      --c: #159faa;
+      --c: #64748b;
       position: absolute;
       bottom: 10vmin;
-      left: -3vmin;
+      left: 48%;
       transform-origin: bottom center;
-      transform: rotate(-30deg) rotateY(-20deg);
+      transform: rotate(-24deg) rotateY(-20deg);
       display: flex;
       flex-direction: column;
       align-items: flex-end;
@@ -713,7 +712,7 @@
       width: calc(var(--w) + 1vmin);
       height: var(--h);
       border-top-right-radius: 100%;
-      border-right: 0.7vmin solid var(--c);
+      border-right: 0.8vmin solid var(--c);
       transform: translate(-0.7vmin, 1vmin);
     }
 
@@ -721,28 +720,28 @@
       width: var(--w);
       height: 28vmin;
       border-bottom-left-radius: 100%;
-      border-left: 0.7vmin solid var(--c);
+      border-left: 0.8vmin solid var(--c);
     }
 
     .flower__grass {
-      --c: #159faa;
-      --line-w: 1.5vmin;
+      --c: #22c55e;
+      --line-w: 1.6vmin;
       position: absolute;
-      bottom: 12vmin;
-      left: -7vmin;
+      bottom: 11vmin;
+      left: 44%;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
       z-index: 20;
       transform-origin: bottom center;
-      transform: rotate(-48deg) rotateY(40deg);
+      transform: rotate(-36deg) rotateY(40deg);
     }
 
     .flower__grass--1 { animation: flower__grass-1 2s ease-out infinite; }
     .flower__grass--2 {
-      left: 2vmin;
+      left: 54%;
       bottom: 10vmin;
-      transform: scale(0.7) rotate(35deg) rotateY(40deg);
+      transform: scale(0.82) rotate(32deg) rotateY(40deg);
       animation: flower__grass-2 3s ease-out infinite;
     }
 
@@ -768,7 +767,7 @@
       height: var(--size);
       border-top-left-radius: var(--size);
       border-top-right-radius: var(--size);
-      background-image: linear-gradient(to top, transparent, transparent 30%, var(--c));
+      background-image: linear-gradient(to top, transparent, transparent 30%, #94a3b8, #f8fafc);
       z-index: 100;
     }
 
@@ -783,45 +782,45 @@
 
     .flower__g-right {
       position: absolute;
-      bottom: 6vmin;
-      left: -2vmin;
+      bottom: 8vmin;
+      left: 46%;
       transform-origin: bottom left;
     }
 
     .flower__g-right--1 .leaf {
-      width: 24vmin;
-      height: 42vmin;
+      width: 22vmin;
+      height: 40vmin;
       border-top-left-radius: 100%;
-      border-left: 2vmin solid #079097;
-      mask-image: linear-gradient(to top, transparent 30%, #079097 60%);
-      -webkit-mask-image: linear-gradient(to top, transparent 30%, #079097 60%);
+      border-left: 2vmin solid #94a3b8;
+      mask-image: linear-gradient(to top, transparent 25%, #94a3b8 60%);
+      -webkit-mask-image: linear-gradient(to top, transparent 25%, #94a3b8 60%);
       animation: flower-g-right-ans 2.5s linear infinite;
     }
 
-    .flower__g-right--2 { left: 5vmin; bottom: -4vmin; transform: rotateY(180deg); }
+    .flower__g-right--2 { left: 50%; bottom: 4vmin; transform: rotateY(180deg); }
     .flower__g-right--2 .leaf {
-      width: 20vmin;
-      height: 50vmin;
+      width: 18vmin;
+      height: 48vmin;
       border-top-left-radius: 100%;
-      border-left: 2vmin solid #079097;
-      mask-image: linear-gradient(to top, transparent 30%, #079097 60%);
-      -webkit-mask-image: linear-gradient(to top, transparent 30%, #079097 60%);
+      border-left: 2vmin solid #cbd5e1;
+      mask-image: linear-gradient(to top, transparent 25%, #cbd5e1 60%);
+      -webkit-mask-image: linear-gradient(to top, transparent 25%, #cbd5e1 60%);
       animation: flower-g-right-ans-2 2.5s linear infinite;
     }
 
     .flower__g-front {
       position: absolute;
-      bottom: 6vmin;
-      left: 2.5vmin;
+      bottom: 8vmin;
+      left: 49%;
       z-index: 100;
       transform-origin: bottom center;
       animation: flower__g-front-ans 2s ease-in-out infinite;
     }
 
     .flower__g-front__line {
-      width: 0.3vmin;
+      width: 0.4vmin;
       height: 18vmin;
-      background-color: #079097;
+      background-color: #cbd5e1;
     }
 
     .flower__g-front__leaf-wrapper {
@@ -856,26 +855,26 @@
       border-bottom-left-radius: 100%;
       border-bottom-right-radius: 100%;
       border-top-left-radius: 100%;
-      background-image: linear-gradient(to bottom left, transparent, #079097 40%);
+      background-image: linear-gradient(to bottom left, transparent, #94a3b8 40%);
       transform: rotate(-45deg);
     }
 
     .flower__g-fr {
       position: absolute;
-      bottom: -4vmin;
-      left: vmin;
+      bottom: 4vmin;
+      left: 48%;
       transform-origin: bottom left;
       z-index: 10;
       animation: flower__g-fr-ans 2s linear infinite;
     }
 
     .flower__g-fr .leaf {
-      width: 24vmin;
+      width: 22vmin;
       height: 36vmin;
       border-top-left-radius: 100%;
-      border-left: 2vmin solid #079097;
-      mask-image: linear-gradient(to top, transparent 25%, #079097 50%);
-      -webkit-mask-image: linear-gradient(to top, transparent 25%, #079097 50%);
+      border-left: 2vmin solid #94a3b8;
+      mask-image: linear-gradient(to top, transparent 25%, #94a3b8 50%);
+      -webkit-mask-image: linear-gradient(to top, transparent 25%, #94a3b8 50%);
     }
 
     .flower__g-fr__leaf {
@@ -886,7 +885,7 @@
       height: 10vmin;
       border-top-right-radius: 100%;
       border-bottom-left-radius: 100%;
-      background-image: linear-gradient(to bottom left, transparent, #079097 40%);
+      background-image: linear-gradient(to bottom left, transparent, #cbd5e1 40%);
       transform: rotate(2deg);
     }
 
@@ -899,26 +898,27 @@
     .flower__g-fr__leaf--7 { top: 32%; left: -10vmin; transform: rotate(15deg); animation: flower__g-fr-leaft-ans-1 0.5s 2.7s backwards; }
     .flower__g-fr__leaf--8 { top: 45%; left: -4vmin; transform: rotate(15deg); animation: flower__g-fr-leaft-ans-1 0.5s 2.9s backwards; }
 
+    /* Rumpun daun panjang dibuat rapat di sekitar tengah */
     .long-g {
       position: absolute;
-      bottom: 25vmin;
-      left: -42vmin;
-      transform-origin: bottom left;
+      bottom: 12vmin;
+      left: 50%;
+      transform-origin: bottom center;
     }
 
-    .long-g--0 { left: -28vmin; bottom: 18vmin; }
-    .long-g--1 { bottom: 0vmin; transform: scale(0.8) rotate(-5deg); }
-    .long-g--2 { left: -46vmin; bottom: -4vmin; transform: scale(0.6) rotate(0deg); }
-    .long-g--3 { left: -36vmin; bottom: 0vmin; transform: scale(0.6) rotateX(60deg); }
-    .long-g--4 { left: -24vmin; bottom: 0vmin; transform: scale(0.6) rotateX(60deg); }
-    .long-g--5 { left: -12vmin; bottom: 0vmin; transform: scale(0.8) rotate(2deg); }
-    .long-g--6 { left: 0vmin; bottom: 0vmin; transform: scale(0.6) rotate(2deg); }
-    .long-g--7 { left: 22vmin; bottom: 16vmin; transform: scale(0.8) rotate(-5deg); }
+    .long-g--0 { left: 46%; bottom: 12vmin; }
+    .long-g--1 { left: 41%; bottom: 8vmin; transform: scale(0.92) rotate(-6deg); }
+    .long-g--2 { left: 37%; bottom: 6vmin; transform: scale(0.88) rotate(-10deg); }
+    .long-g--3 { left: 44%; bottom: 7vmin; transform: scale(0.85) rotate(-4deg); }
+    .long-g--4 { left: 52%; bottom: 7vmin; transform: scale(0.85) rotate(4deg); }
+    .long-g--5 { left: 56%; bottom: 8vmin; transform: scale(0.92) rotate(6deg); }
+    .long-g--6 { left: 60%; bottom: 6vmin; transform: scale(0.88) rotate(10deg); }
+    .long-g--7 { left: 50%; bottom: 11vmin; transform: scale(0.95) rotate(2deg); }
 
     .long-g .leaf {
-      --w: 15vmin;
-      --h: 40vmin;
-      --c: #1aaa15;
+      --w: 14vmin;
+      --h: 38vmin;
+      --c: #22c55e;
       position: absolute;
       bottom: 0;
       width: var(--w);
@@ -930,10 +930,10 @@
       transform-origin: bottom center;
     }
 
-    .long-g .leaf--0 { left: 2vmin; animation: leaf-ans-1 4s linear infinite; }
-    .long-g .leaf--1 { --w: 5vmin; --h: 60vmin; animation: leaf-ans-2 4s linear infinite; }
-    .long-g .leaf--2 { --w: 10vmin; --h: 40vmin; left: -0.5vmin; bottom: 5vmin; transform: rotateY(180deg); animation: leaf-ans-3 3s linear infinite; }
-    .long-g .leaf--3 { --w: 5vmin; --h: 30vmin; left: -1vmin; bottom: 3.2vmin; transform: rotateY(180deg); animation: leaf-ans-3 3s linear infinite; }
+    .long-g .leaf--0 { left: 1vmin; animation: leaf-ans-1 4s linear infinite; }
+    .long-g .leaf--1 { --w: 5vmin; --h: 56vmin; animation: leaf-ans-2 4s linear infinite; }
+    .long-g .leaf--2 { --w: 10vmin; --h: 38vmin; left: -0.5vmin; bottom: 5vmin; transform: rotateY(180deg); animation: leaf-ans-3 3s linear infinite; }
+    .long-g .leaf--3 { --w: 5vmin; --h: 28vmin; left: -1vmin; bottom: 3.2vmin; transform: rotateY(180deg); animation: leaf-ans-3 3s linear infinite; }
 
     @keyframes leaf-ans-1 {
       0%, 100% { transform: rotate(-5deg) scale(1); }
@@ -972,8 +972,8 @@
       50% { transform: rotate(-25deg); }
     }
     @keyframes flower-g-long-ans {
-      0%, 100% { transform: rotate(-30deg) rotateY(-20deg); }
-      50% { transform: rotate(-32deg) rotateY(-20deg); }
+      0%, 100% { transform: rotate(-24deg) rotateY(-20deg); }
+      50% { transform: rotate(-27deg) rotateY(-20deg); }
     }
     @keyframes flower-g-right-ans {
       0%, 100% { transform: rotate(20deg); }
@@ -984,12 +984,12 @@
       50% { transform: rotateY(180deg) rotate(-10deg); }
     }
     @keyframes flower__grass-1 {
-      0%, 100% { transform: rotate(-48deg) rotateY(40deg); }
-      50% { transform: rotate(-50deg) rotateY(40deg); }
+      0%, 100% { transform: rotate(-36deg) rotateY(40deg); }
+      50% { transform: rotate(-40deg) rotateY(40deg); }
     }
     @keyframes flower__grass-2 {
-      0%, 100% { transform: scale(0.7) rotate(35deg) rotateY(40deg); }
-      50% { transform: scale(0.7) rotate(30deg) rotateY(40deg); }
+      0%, 100% { transform: scale(0.82) rotate(32deg) rotateY(40deg); }
+      50% { transform: scale(0.82) rotate(28deg) rotateY(40deg); }
     }
     @keyframes flower__grass-leaf-1 { 0% { transform: scale(0); } }
     @keyframes flower__grass-leaf-2 { 0% { transform: scale(0); } }
@@ -1016,12 +1016,12 @@
       50% { transform: translateX(-50%) rotate(-2deg); }
     }
     @keyframes moving-flower-2 {
-      0%, 100% { transform: translateX(-50%) rotate(22deg); }
-      50% { transform: translateX(-50%) rotate(18deg); }
+      0%, 100% { transform: translateX(-50%) rotate(11deg) scale(0.92); }
+      50% { transform: translateX(-50%) rotate(8deg) scale(0.92); }
     }
     @keyframes moving-flower-3 {
-      0%, 100% { transform: translateX(-50%) rotate(-24deg); }
-      50% { transform: translateX(-50%) rotate(-20deg); }
+      0%, 100% { transform: translateX(-50%) rotate(-12deg) scale(0.9); }
+      50% { transform: translateX(-50%) rotate(-9deg) scale(0.9); }
     }
     @keyframes light-ans {
       0% { opacity: 0; transform: translateY(0); }
@@ -1042,7 +1042,7 @@
         transform: translateX(50%);
       }
       .flowers {
-        transform: scale(0.76);
+        transform: scale(0.78);
       }
     }
   </style>
@@ -1091,7 +1091,7 @@
     <div id="letterStack" class="letter-stack">
       <article id="parchment" class="parchment" aria-hidden="true">
         <h2 id="letterTitle" class="letter-title">Untuk Jiwa yang Istimewa</h2>
-        <div id="letterBody" class="letter-body" contenteditable="false">Di bawah langit malam yang dipenuhi bintang, aku ingin menitipkan sebaris pesan sederhana namun tulus untukmu.
+        <div id="letterBody" class="letter-body">Di bawah langit malam yang dipenuhi bintang, aku ingin menitipkan sebaris pesan sederhana namun tulus untukmu.
 
 Terima kasih telah hadir dan membawa cahaya hangat di hari-hari yang mungkin terkadang terasa berat. Setiap langkah kecilmu, senyumanmu, dan ketabahanmu adalah keajaiban yang begitu berarti.
 
@@ -1099,9 +1099,7 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
         <div id="letterSignature" class="letter-signature">— Dengan penuh kehangatan</div>
 
         <div class="letter-controls">
-          <button id="btnEdit" class="btn-parchment" type="button">✎ Edit Pesan</button>
-          <button id="btnCollect" class="btn-parchment btn-collect" type="button">✦ Kumpulkan</button>
-          <button id="btnClose" class="btn-parchment" type="button">↺ Tutup & Ulangi</button>
+          <button id="btnCollect" class="btn-collect" type="button">✦ Kumpulkan</button>
         </div>
       </article>
 
@@ -1486,10 +1484,7 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
     const btnOpen = document.getElementById('btnOpen');
     const btnNo = document.getElementById('btnNo');
     const parchment = document.getElementById('parchment');
-    const letterBody = document.getElementById('letterBody');
-    const btnEdit = document.getElementById('btnEdit');
     const btnCollect = document.getElementById('btnCollect');
-    const btnClose = document.getElementById('btnClose');
     const roseContainer = document.getElementById('roseContainer');
     const dragonFlyer = document.getElementById('dragonFlyer');
 
@@ -1508,7 +1503,7 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
 
     function spawnBurstAt(cx, cy, count = 24) {
       const symbols = ['✦', '✧', '✨', '❀', '✿', '•'];
-      const colors = ['#fff0b8', '#a7ffee', '#fde047', '#ffffff'];
+      const colors = ['#fff0b8', '#ffffff', '#fde047', '#e2e8f0'];
       for (let i = 0; i < count; i++) {
         const el = document.createElement('span');
         el.className = 'sprinkle';
@@ -1636,46 +1631,6 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
       btnCollect.classList.remove('show');
       stage.classList.add('shifted');
       triggerFlowerGrowAndBloom();
-    });
-
-    btnEdit.addEventListener('click', () => {
-      const isEditing = letterBody.getAttribute('contenteditable') === 'true';
-      if (!isEditing) {
-        letterBody.setAttribute('contenteditable', 'true');
-        letterBody.focus();
-        btnEdit.textContent = '✓ Simpan Pesan';
-      } else {
-        letterBody.setAttribute('contenteditable', 'false');
-        btnEdit.textContent = '✎ Edit Pesan';
-      }
-    });
-
-    btnClose.addEventListener('click', () => {
-      isLetterOpen = false;
-      isCollected = false;
-      clearInterval(sprinkleInterval);
-      clearOpenTimers();
-
-      letterBody.setAttribute('contenteditable', 'false');
-      btnEdit.textContent = '✎ Edit Pesan';
-      btnCollect.classList.remove('show');
-      parchment.classList.remove('revealed');
-      parchment.setAttribute('aria-hidden', 'true');
-      letterStack.classList.remove('opened');
-      stage.classList.remove('shifted');
-      roseContainer.classList.remove('show', 'bloom-ready');
-      roseContainer.setAttribute('aria-hidden', 'true');
-
-      setTimeout(() => {
-        envelopeWrapper.classList.remove('hidden-for-open');
-        envelopeWrapper.classList.add('floating');
-        btnNo.classList.remove('evading');
-        btnNo.style.left = '';
-        btnNo.style.top = '';
-        btnNo.style.display = '';
-        promptText.classList.add('show');
-        buttonsContainer.classList.add('show');
-      }, 500);
     });
   </script>
 </body>
