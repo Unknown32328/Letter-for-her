@@ -28,9 +28,9 @@
       height: 100%;
       overflow: hidden;
       background:
-        radial-gradient(circle at 74% 52%, rgba(226, 232, 240, 0.1) 0%, transparent 45%),
+        radial-gradient(circle at 74% 52%, rgba(226, 232, 240, 0.08) 0%, transparent 45%),
         radial-gradient(circle at 50% 42%, rgba(232, 195, 122, 0.12) 0%, transparent 48%),
-        radial-gradient(circle at 50% 35%, #241942 0%, #120d24 55%, #07050e 100%);
+        radial-gradient(circle at 50% 35%, #23193d 0%, #110c21 55%, #06040c 100%);
       font-family: Georgia, "Times New Roman", serif;
       color: var(--gold-light);
       user-select: none;
@@ -450,15 +450,15 @@
     }
 
     /* ==========================================
-       BUNGANYA: 3 Tangkai Putih + Daun & Rumput
+       BUNGANYA: Persis Screenshot 2026-12-26 002405.jpg
        Letak: Kanan bawah (setelah surat geser)
        ========================================== */
     .flowers-panel {
       position: fixed;
-      right: 4vw;
+      right: 5vw;
       bottom: 3vh;
-      width: min(46vw, 470px);
-      height: min(76vh, 520px);
+      width: min(44vw, 450px);
+      height: min(74vh, 490px);
       z-index: 25;
       opacity: 0;
       pointer-events: none;
@@ -472,98 +472,62 @@
       opacity: 1;
     }
 
-    .flowers-panel:not(.bloom-ready) .flower,
-    .flowers-panel:not(.bloom-ready) .flower__stem,
-    .flowers-panel:not(.bloom-ready) .flower__blossom,
-    .flowers-panel:not(.bloom-ready) .stem-leaf,
-    .flowers-panel:not(.bloom-ready) .basal-leaf,
-    .flowers-panel:not(.bloom-ready) .grass-blade {
+    .flowers-panel:not(.bloom-ready) .stalk-anim,
+    .flowers-panel:not(.bloom-ready) .blossom-anim,
+    .flowers-panel:not(.bloom-ready) .leaf-anim,
+    .flowers-panel:not(.bloom-ready) .grass-anim {
       animation-play-state: paused !important;
-    }
-
-    .flowers-scene {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      max-width: 440px;
-      max-height: 490px;
     }
 
     .flower-svg {
       width: 100%;
       height: 100%;
       overflow: visible;
-      filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.24));
+      filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.2));
     }
 
-    .flower-stalk {
+    .stalk-anim {
       transform-box: fill-box;
       transform-origin: 50% 100%;
+      animation: stalkGrow 1.35s cubic-bezier(0.22, 1, 0.36, 1) var(--s-delay, 0s) backwards,
+                 stalkSway 4.2s ease-in-out calc(1.35s + var(--s-delay, 0s)) infinite;
     }
 
-    .stalk-center {
-      animation: stalkGrowCenter 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards, swayCenter 4.2s ease-in-out 1.4s infinite;
-    }
-
-    .stalk-left {
-      animation: stalkGrowLeft 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards, swayLeft 4.5s ease-in-out 1.7s infinite;
-    }
-
-    .stalk-right {
-      animation: stalkGrowRight 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards, swayRight 4.4s ease-in-out 1.85s infinite;
-    }
-
-    .blossom-head {
+    .blossom-anim {
       transform-box: fill-box;
-      transform-origin: 50% 80%;
-      animation: popBlossom 0.95s cubic-bezier(0.22, 1.3, 0.36, 1) var(--b-delay, 1s) backwards;
+      transform-origin: 50% 85%;
+      animation: blossomPop 0.9s cubic-bezier(0.22, 1.25, 0.36, 1) var(--b-delay, 0.9s) backwards;
     }
 
-    .leaf-pop {
+    .leaf-anim {
       transform-box: fill-box;
       transform-origin: 50% 100%;
-      animation: popLeaf 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--l-delay, 0.8s) backwards;
+      animation: leafPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--l-delay, 0.65s) backwards;
     }
 
-    .grass-pop {
+    .grass-anim {
       transform-box: fill-box;
       transform-origin: 50% 100%;
-      animation: popGrass 1.1s cubic-bezier(0.22, 1, 0.36, 1) var(--g-delay, 0.5s) backwards;
+      animation: grassPop 1.05s cubic-bezier(0.22, 1, 0.36, 1) var(--g-delay, 0.4s) backwards;
     }
 
-    @keyframes stalkGrowCenter {
+    @keyframes stalkGrow {
       0% { transform: scaleY(0.05); opacity: 0; }
       100% { transform: scaleY(1); opacity: 1; }
     }
-    @keyframes stalkGrowLeft {
-      0% { transform: scaleY(0.05); opacity: 0; }
-      100% { transform: scaleY(1); opacity: 1; }
-    }
-    @keyframes stalkGrowRight {
-      0% { transform: scaleY(0.05); opacity: 0; }
-      100% { transform: scaleY(1); opacity: 1; }
-    }
-    @keyframes swayCenter {
+    @keyframes stalkSway {
       0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(1.6deg); }
+      50% { transform: rotate(1.5deg); }
     }
-    @keyframes swayLeft {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-2.2deg); }
-    }
-    @keyframes swayRight {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(2.1deg); }
-    }
-    @keyframes popBlossom {
-      0% { transform: scale(0.1); opacity: 0; }
+    @keyframes blossomPop {
+      0% { transform: scale(0.15); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
-    @keyframes popLeaf {
+    @keyframes leafPop {
       0% { transform: scale(0.2); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
-    @keyframes popGrass {
+    @keyframes grassPop {
       0% { transform: scaleY(0.1); opacity: 0; }
       100% { transform: scaleY(1); opacity: 1; }
     }
@@ -575,8 +539,8 @@
       .flowers-panel {
         right: 50%;
         bottom: 2vh;
-        width: 88vw;
-        height: 42vh;
+        width: 86vw;
+        height: 40vh;
         transform: translateX(50%);
       }
     }
@@ -654,125 +618,123 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
     </div>
   </main>
 
-  <!-- Panel Bunga: 3 Tangkai Putih + Daun & Rumput -->
+  <!-- Panel Bunga: 3 Tangkai Cawan Putih + Daun Batang + Daun Bawah Gelap + Rumput -->
   <div id="roseContainer" class="flowers-panel" aria-hidden="true">
-    <div class="flowers-scene">
-      <svg class="flower-svg" viewBox="0 0 420 460" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="petalGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="70%" stop-color="#f1f5f9"/>
-            <stop offset="100%" stop-color="#cbd5e1"/>
-          </linearGradient>
-          <radialGradient id="centerGrad" cx="50%" cy="45%" r="55%">
-            <stop offset="0%" stop-color="#fff078"/>
-            <stop offset="65%" stop-color="#f5b800"/>
-            <stop offset="100%" stop-color="#c97a00"/>
-          </radialGradient>
-          <linearGradient id="stemGrad" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0%" stop-color="#475569"/>
-            <stop offset="55%" stop-color="#cbd5e1"/>
-            <stop offset="100%" stop-color="#ffffff"/>
-          </linearGradient>
-          <linearGradient id="leafSilverGrad" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stop-color="#1e293b"/>
-            <stop offset="55%" stop-color="#94a3b8"/>
-            <stop offset="100%" stop-color="#f8fafc"/>
-          </linearGradient>
-          <linearGradient id="darkBasalGrad" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stop-color="#0f172a"/>
-            <stop offset="55%" stop-color="#475569"/>
-            <stop offset="100%" stop-color="#cbd5e1"/>
-          </linearGradient>
-          <linearGradient id="grassBladeGrad" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0%" stop-color="#064e3b"/>
-            <stop offset="50%" stop-color="#16a34a"/>
-            <stop offset="100%" stop-color="#4ade80"/>
-          </linearGradient>
-        </defs>
+    <svg class="flower-svg" viewBox="0 0 420 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="cupPetalGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="65%" stop-color="#f8fafc"/>
+          <stop offset="100%" stop-color="#cbd5e1"/>
+        </linearGradient>
+        <linearGradient id="stemWhiteGrad" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#475569"/>
+          <stop offset="50%" stop-color="#cbd5e1"/>
+          <stop offset="100%" stop-color="#ffffff"/>
+        </linearGradient>
+        <linearGradient id="stemLeafGrad" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stop-color="#1e293b"/>
+          <stop offset="55%" stop-color="#94a3b8"/>
+          <stop offset="100%" stop-color="#f1f5f9"/>
+        </linearGradient>
+        <linearGradient id="lowerDarkLeaf" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stop-color="#090d16"/>
+          <stop offset="55%" stop-color="#334155"/>
+          <stop offset="100%" stop-color="#94a3b8"/>
+        </linearGradient>
+        <linearGradient id="grassGreen" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#052e16"/>
+          <stop offset="45%" stop-color="#15803d"/>
+          <stop offset="100%" stop-color="#4ade80"/>
+        </linearGradient>
+      </defs>
 
-        <!-- Rumput Samping Kiri & Kanan -->
-        <g class="grass-pop" style="--g-delay: 0.4s">
-          <path d="M98 426 Q86 270 68 138 Q82 268 106 426 Z" fill="url(#grassBladeGrad)"/>
-          <path d="M114 426 Q104 335 92 265 Q105 335 122 426 Z" fill="url(#grassBladeGrad)"/>
-          <path d="M84 426 Q66 365 46 322 Q68 368 92 426 Z" fill="url(#grassBladeGrad)"/>
+      <!-- Rumput Kiri -->
+      <g class="grass-anim" style="--g-delay: 0.35s">
+        <path d="M92 432 C84 310 74 195 62 102 C76 196 90 310 100 432 Z" fill="url(#grassGreen)"/>
+        <path d="M108 432 C102 355 96 292 88 238 C100 292 108 355 115 432 Z" fill="url(#grassGreen)"/>
+        <path d="M78 432 C64 385 52 352 38 324 C56 352 70 385 86 432 Z" fill="url(#grassGreen)"/>
+        <path d="M128 432 C122 405 118 386 114 370 C122 386 127 405 133 432 Z" fill="url(#grassGreen)"/>
+      </g>
+
+      <!-- Rumput Kanan -->
+      <g class="grass-anim" style="--g-delay: 0.5s">
+        <path d="M312 432 C320 365 330 312 342 268 C332 314 325 366 320 432 Z" fill="url(#grassGreen)"/>
+        <path d="M326 432 C340 380 356 342 374 308 C358 344 345 382 334 432 Z" fill="url(#grassGreen)"/>
+        <path d="M296 432 C300 398 305 374 310 354 C307 375 304 399 302 432 Z" fill="url(#grassGreen)"/>
+      </g>
+
+      <!-- Tangkai Kiri -->
+      <g class="stalk-anim" style="--s-delay: 0.2s">
+        <path d="M206 432 C180 355 156 285 134 222" stroke="url(#stemWhiteGrad)" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- Daun di tangkai kiri -->
+        <path class="leaf-anim" style="--l-delay: 0.75s" d="M192 372 C170 364 156 372 148 388 C166 390 180 384 192 372 Z" fill="url(#stemLeafGrad)"/>
+        <path class="leaf-anim" style="--l-delay: 0.85s" d="M178 332 C196 322 210 328 216 342 C200 345 188 341 178 332 Z" fill="url(#stemLeafGrad)"/>
+        <path class="leaf-anim" style="--l-delay: 0.95s" d="M164 290 C143 282 129 290 122 305 C139 307 152 301 164 290 Z" fill="url(#stemLeafGrad)"/>
+        <path class="leaf-anim" style="--l-delay: 1.05s" d="M150 254 C166 245 178 250 184 262 C170 265 159 261 150 254 Z" fill="url(#stemLeafGrad)"/>
+
+        <!-- Bunga Kiri (3 kelopak cawan + pusat kuning) -->
+        <g class="blossom-anim" style="--b-delay: 1.1s" transform="translate(133, 218) rotate(-14)">
+          <path d="M-2 3 C-32 -6 -40 -28 -20 -38 C-8 -30 -2 -12 -2 3 Z" fill="url(#cupPetalGrad)"/>
+          <path d="M2 3 C32 -6 40 -28 20 -38 C8 -30 2 -12 2 3 Z" fill="url(#cupPetalGrad)"/>
+          <path d="M0 4 C-16 -12 -13 -36 0 -45 C13 -36 16 -12 0 4 Z" fill="url(#cupPetalGrad)"/>
+          <ellipse cx="0" cy="-1" rx="11" ry="4.5" fill="#facc15"/>
         </g>
+      </g>
 
-        <g class="grass-pop" style="--g-delay: 0.55s">
-          <path d="M312 426 Q326 340 344 275 Q330 342 320 426 Z" fill="url(#grassBladeGrad)"/>
-          <path d="M326 426 Q346 360 368 315 Q348 362 334 426 Z" fill="url(#grassBladeGrad)"/>
-          <path d="M298 426 Q306 372 314 332 Q308 372 305 426 Z" fill="url(#grassBladeGrad)"/>
+      <!-- Tangkai Kanan -->
+      <g class="stalk-anim" style="--s-delay: 0.35s">
+        <path d="M214 432 C240 362 264 298 286 238" stroke="url(#stemWhiteGrad)" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- Daun di tangkai kanan -->
+        <path class="leaf-anim" style="--l-delay: 0.8s" d="M228 376 C250 368 264 376 272 392 C254 394 240 388 228 376 Z" fill="url(#stemLeafGrad)"/>
+        <path class="leaf-anim" style="--l-delay: 0.9s" d="M242 336 C224 326 210 332 204 346 C220 349 232 345 242 336 Z" fill="url(#stemLeafGrad)"/>
+        <path class="leaf-anim" style="--l-delay: 1.0s" d="M256 296 C277 288 291 296 298 311 C281 313 268 307 256 296 Z" fill="url(#stemLeafGrad)"/>
+        <path class="leaf-anim" style="--l-delay: 1.1s" d="M270 262 C254 253 242 258 236 270 C250 273 261 269 270 262 Z" fill="url(#stemLeafGrad)"/>
+
+        <!-- Bunga Kanan -->
+        <g class="blossom-anim" style="--b-delay: 1.2s" transform="translate(287, 234) rotate(14)">
+          <path d="M-2 3 C-32 -6 -40 -28 -20 -38 C-8 -30 -2 -12 -2 3 Z" fill="url(#cupPetalGrad)"/>
+          <path d="M2 3 C32 -6 40 -28 20 -38 C8 -30 2 -12 2 3 Z" fill="url(#cupPetalGrad)"/>
+          <path d="M0 4 C-16 -12 -13 -36 0 -45 C13 -36 16 -12 0 4 Z" fill="url(#cupPetalGrad)"/>
+          <ellipse cx="0" cy="-1" rx="11" ry="4.5" fill="#facc15"/>
         </g>
+      </g>
 
-        <!-- Tangkai Kiri -->
-        <g class="flower-stalk stalk-left">
-          <path d="M206 426 Q172 325 138 228" stroke="url(#stemGrad)" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Tangkai Tengah (Tertinggi) -->
+      <g class="stalk-anim" style="--s-delay: 0.1s">
+        <path d="M210 432 C210 315 210 205 210 108" stroke="url(#stemWhiteGrad)" stroke-width="5.8" stroke-linecap="round"/>
 
-          <!-- Daun di tangkai kiri -->
-          <path class="leaf-pop" style="--l-delay: 0.85s" d="M188 355 C168 346 154 352 146 366 C162 368 176 365 188 355 Z" fill="url(#leafSilverGrad)"/>
-          <path class="leaf-pop" style="--l-delay: 0.95s" d="M174 316 C192 306 206 312 212 325 C196 327 184 324 174 316 Z" fill="url(#leafSilverGrad)"/>
-          <path class="leaf-pop" style="--l-delay: 1.05s" d="M161 278 C142 269 129 275 122 288 C137 290 150 287 161 278 Z" fill="url(#leafSilverGrad)"/>
+        <!-- Daun di tangkai tengah -->
+        <path class="leaf-anim" style="--l-delay: 0.7s" d="M208 358 C184 348 168 356 158 374 C178 377 194 370 208 358 Z" fill="url(#stemLeafGrad)"/>
+        <path class="leaf-anim" style="--l-delay: 0.8s" d="M212 312 C236 302 252 310 262 328 C242 331 226 324 212 312 Z" fill="url(#stemLeafGrad)"/>
+        <path class="leaf-anim" style="--l-delay: 0.9s" d="M208 256 C185 246 170 254 161 271 C180 274 195 267 208 256 Z" fill="url(#stemLeafGrad)"/>
+        <path class="leaf-anim" style="--l-delay: 1.0s" d="M212 204 C234 194 249 202 258 218 C240 221 225 214 212 204 Z" fill="url(#stemLeafGrad)"/>
+        <path class="leaf-anim" style="--l-delay: 1.1s" d="M208 158 C190 150 178 156 171 168 C185 171 197 166 208 158 Z" fill="url(#stemLeafGrad)"/>
 
-          <!-- Kepala Bunga Kiri -->
-          <g class="blossom-head" style="--b-delay: 1.15s" transform="translate(138, 224) rotate(-14)">
-            <path d="M-2 4 C-34 -8 -44 -34 -22 -46 C-8 -36 -2 -16 -2 4 Z" fill="url(#petalGrad)"/>
-            <path d="M2 4 C34 -8 44 -34 22 -46 C8 -36 2 -16 2 4 Z" fill="url(#petalGrad)"/>
-            <path d="M0 5 C-18 -14 -14 -44 0 -54 C14 -44 18 -14 0 5 Z" fill="url(#petalGrad)"/>
-            <ellipse cx="0" cy="-2" rx="13" ry="6.5" fill="url(#centerGrad)"/>
-          </g>
+        <!-- Bunga Tengah -->
+        <g class="blossom-anim" style="--b-delay: 0.95s" transform="translate(210, 104)">
+          <path d="M-2 3 C-36 -7 -45 -32 -23 -43 C-9 -34 -2 -14 -2 3 Z" fill="url(#cupPetalGrad)"/>
+          <path d="M2 3 C36 -7 45 -32 23 -43 C9 -34 2 -14 2 3 Z" fill="url(#cupPetalGrad)"/>
+          <path d="M0 5 C-18 -14 -14 -42 0 -52 C14 -42 18 -14 0 5 Z" fill="url(#cupPetalGrad)"/>
+          <ellipse cx="0" cy="-1" rx="13" ry="5" fill="#facc15"/>
         </g>
+      </g>
 
-        <!-- Tangkai Kanan -->
-        <g class="flower-stalk stalk-right">
-          <path d="M214 426 Q248 335 284 248" stroke="url(#stemGrad)" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Dedaunan Gelap Melengkung di Pangkal Bawah -->
+      <g class="leaf-anim" style="--l-delay: 0.6s">
+        <path d="M198 430 C164 424 134 402 112 372 C140 374 172 394 198 430 Z" fill="url(#lowerDarkLeaf)"/>
+        <path d="M190 408 C158 398 132 374 116 342 C144 346 170 370 190 408 Z" fill="url(#lowerDarkLeaf)"/>
+        <path d="M182 384 C154 370 132 344 122 312 C146 318 168 344 182 384 Z" fill="url(#lowerDarkLeaf)"/>
+      </g>
 
-          <!-- Daun di tangkai kanan -->
-          <path class="leaf-pop" style="--l-delay: 0.9s" d="M232 362 C252 353 266 359 273 372 C258 374 244 371 232 362 Z" fill="url(#leafSilverGrad)"/>
-          <path class="leaf-pop" style="--l-delay: 1.0s" d="M247 322 C229 312 215 318 209 331 C224 333 236 330 247 322 Z" fill="url(#leafSilverGrad)"/>
-          <path class="leaf-pop" style="--l-delay: 1.1s" d="M261 286 C280 277 293 283 300 296 C285 298 272 295 261 286 Z" fill="url(#leafSilverGrad)"/>
-
-          <!-- Kepala Bunga Kanan -->
-          <g class="blossom-head" style="--b-delay: 1.25s" transform="translate(284, 244) rotate(14)">
-            <path d="M-2 4 C-34 -8 -44 -34 -22 -46 C-8 -36 -2 -16 -2 4 Z" fill="url(#petalGrad)"/>
-            <path d="M2 4 C34 -8 44 -34 22 -46 C8 -36 2 -16 2 4 Z" fill="url(#petalGrad)"/>
-            <path d="M0 5 C-18 -14 -14 -44 0 -54 C14 -44 18 -14 0 5 Z" fill="url(#petalGrad)"/>
-            <ellipse cx="0" cy="-2" rx="13" ry="6.5" fill="url(#centerGrad)"/>
-          </g>
-        </g>
-
-        <!-- Tangkai Tengah (Tertinggi) -->
-        <g class="flower-stalk stalk-center">
-          <path d="M210 426 Q210 275 210 126" stroke="url(#stemGrad)" stroke-width="6.5" stroke-linecap="round"/>
-
-          <!-- Daun di tangkai tengah -->
-          <path class="leaf-pop" style="--l-delay: 0.75s" d="M208 332 C185 320 168 326 158 342 C176 345 193 341 208 332 Z" fill="url(#leafSilverGrad)"/>
-          <path class="leaf-pop" style="--l-delay: 0.85s" d="M212 284 C235 272 252 278 262 294 C244 297 227 293 212 284 Z" fill="url(#leafSilverGrad)"/>
-          <path class="leaf-pop" style="--l-delay: 0.95s" d="M208 228 C186 216 170 222 161 238 C178 241 194 237 208 228 Z" fill="url(#leafSilverGrad)"/>
-          <path class="leaf-pop" style="--l-delay: 1.05s" d="M212 184 C232 173 247 179 255 193 C240 196 225 192 212 184 Z" fill="url(#leafSilverGrad)"/>
-
-          <!-- Kepala Bunga Tengah -->
-          <g class="blossom-head" style="--b-delay: 1.0s" transform="translate(210, 122)">
-            <path d="M-2 4 C-38 -9 -49 -38 -25 -52 C-9 -40 -2 -18 -2 4 Z" fill="url(#petalGrad)"/>
-            <path d="M2 4 C38 -9 49 -38 25 -52 C9 -40 2 -18 2 4 Z" fill="url(#petalGrad)"/>
-            <path d="M0 6 C-20 -16 -16 -50 0 -62 C16 -50 20 -16 0 6 Z" fill="url(#petalGrad)"/>
-            <ellipse cx="0" cy="-2" rx="15" ry="7.5" fill="url(#centerGrad)"/>
-          </g>
-        </g>
-
-        <!-- Dedaunan Gelap Melengkung di Pangkal (Kiri & Kanan) -->
-        <g class="leaf-pop" style="--l-delay: 0.65s">
-          <path d="M196 424 C162 418 134 398 116 372 C142 372 172 390 196 424 Z" fill="url(#darkBasalGrad)"/>
-          <path d="M188 404 C156 394 132 372 118 344 C144 346 170 368 188 404 Z" fill="url(#darkBasalGrad)"/>
-          <path d="M180 382 C152 368 132 344 122 316 C146 320 168 345 180 382 Z" fill="url(#darkBasalGrad)"/>
-        </g>
-
-        <g class="leaf-pop" style="--l-delay: 0.7s">
-          <path d="M224 424 C258 418 286 398 304 372 C278 372 248 390 224 424 Z" fill="url(#darkBasalGrad)"/>
-          <path d="M232 404 C264 394 288 372 302 344 C276 346 250 368 232 404 Z" fill="url(#darkBasalGrad)"/>
-          <path d="M240 382 C268 368 288 344 298 316 C274 320 252 345 240 382 Z" fill="url(#darkBasalGrad)"/>
-        </g>
-      </svg>
-    </div>
+      <g class="leaf-anim" style="--l-delay: 0.65s">
+        <path d="M222 430 C256 424 286 402 308 372 C280 374 248 394 222 430 Z" fill="url(#lowerDarkLeaf)"/>
+        <path d="M230 408 C262 398 288 374 304 342 C276 346 250 370 230 408 Z" fill="url(#lowerDarkLeaf)"/>
+        <path d="M238 384 C266 370 288 344 298 312 C274 318 252 344 238 384 Z" fill="url(#lowerDarkLeaf)"/>
+      </g>
+    </svg>
   </div>
 
   <script>
