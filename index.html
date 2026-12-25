@@ -448,14 +448,14 @@
     }
 
     /* ==========================================
-       FLOWERS: Lebat, Rapat & Besar
+       FLOWERS: Lebat, Besar & Rapi Berbentuk
        ========================================== */
     .flowers-panel {
       position: fixed;
       right: 1vw;
-      bottom: 2vh;
-      width: min(58vw, 700px);
-      height: min(90vh, 760px);
+      bottom: 3vh;
+      width: min(56vw, 680px);
+      height: min(88vh, 740px);
       z-index: 25;
       opacity: 0;
       pointer-events: none;
@@ -463,7 +463,7 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      filter: drop-shadow(0 0 26px rgba(255, 255, 255, 0.35));
+      filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.28));
     }
 
     .flowers-panel.show {
@@ -472,10 +472,10 @@
 
     .flowers {
       position: relative;
-      transform: scale(1.26);
+      transform: scale(1.18);
       transform-origin: bottom center;
-      width: 600px;
-      height: 600px;
+      width: 580px;
+      height: 580px;
     }
 
     .flowers-panel:not(.bloom-ready) .grow-ans,
@@ -506,7 +506,7 @@
       --fl-speed: 0.8s;
     }
 
-    /* Rapat ke tengah tanpa celah kosong */
+    /* Jarak antar tangkai seimbang agar mekarnya jelas & lebat */
     .flower--1 {
       left: 50%;
       transform: translateX(-50%);
@@ -515,7 +515,7 @@
     }
 
     .flower--1 .flower__line {
-      height: 54vmin;
+      height: 52vmin;
       animation-delay: 0.3s;
     }
 
@@ -527,14 +527,14 @@
     .flower--1 .flower__line__leaf--6 { animation: blooming-leaf-left var(--fl-speed) 2.0s backwards; }
 
     .flower--2 {
-      left: 44%;
-      transform: translateX(-50%) rotate(11deg) scale(0.92);
+      left: 41%;
+      transform: translateX(-50%) rotate(18deg) scale(0.92);
       z-index: 14;
       animation: moving-flower-2 4s ease-in-out infinite;
     }
 
     .flower--2 .flower__line {
-      height: 41vmin;
+      height: 40vmin;
       animation-delay: 0.6s;
     }
 
@@ -544,14 +544,14 @@
     .flower--2 .flower__line__leaf--4 { animation: blooming-leaf-left var(--fl-speed) 1.3s backwards; }
 
     .flower--3 {
-      left: 56%;
-      transform: translateX(-50%) rotate(-12deg) scale(0.9);
+      left: 59%;
+      transform: translateX(-50%) rotate(-18deg) scale(0.9);
       z-index: 15;
       animation: moving-flower-3 4s ease-in-out infinite;
     }
 
     .flower--3 .flower__line {
-      height: 37vmin;
+      height: 36vmin;
       animation-delay: 0.9s;
     }
 
@@ -575,8 +575,8 @@
       left: 0;
       top: 0;
       transform: translate(-50%, -100%);
-      width: 9vmin;
-      height: 9vmin;
+      width: 8vmin;
+      height: 8vmin;
       background-color: #ffffff;
       filter: blur(8vmin);
     }
@@ -585,22 +585,22 @@
       position: absolute;
       bottom: 0;
       left: 50%;
-      width: 8.5vmin;
-      height: 11.5vmin;
+      width: 8vmin;
+      height: 11vmin;
       border-radius: 51% 49% 47% 53% / 44% 45% 55% 69%;
       background-color: #ffffff;
       background-image: radial-gradient(circle at 50% 25%, #ffffff 0%, #f1f5f9 65%, #cbd5e1 100%);
       transform-origin: bottom center;
       opacity: 0.96;
-      box-shadow: inset 0 0 2vmin rgba(255, 255, 255, 0.65), 0 0 14px rgba(255, 255, 255, 0.5);
+      box-shadow: inset 0 0 2vmin rgba(255, 255, 255, 0.6), 0 0 12px rgba(255, 255, 255, 0.45);
     }
 
     .flower__leaf--1 { transform: translate(-10%, 1%) rotateY(40deg) rotateX(-50deg); }
     .flower__leaf--2 { transform: translate(-50%, -4%) rotateX(40deg) rotateY(-10deg); }
     .flower__leaf--3 { transform: translate(-80%, -5%) rotateY(40deg) rotateX(10deg); }
     .flower__leaf--4 {
-      width: 8.5vmin;
-      height: 8.5vmin;
+      width: 8vmin;
+      height: 8vmin;
       transform: translate(-50%, -18%) rotate(15deg);
       border-radius: 4vmin 4vmin 4vmin 0;
       background-image: linear-gradient(to top, #94a3b8, #f8fafc);
@@ -633,8 +633,8 @@
 
     .flower__line {
       height: 48vmin;
-      width: 1.6vmin;
-      background-image: linear-gradient(to left, rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.35)),
+      width: 1.5vmin;
+      background-image: linear-gradient(to left, rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.3)),
         linear-gradient(to top, transparent 10%, #475569, #e2e8f0, #ffffff);
       box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.45);
       animation: grow-flower-tree 4s backwards;
@@ -643,7 +643,7 @@
     }
 
     .flower__line__leaf {
-      --w: 7.5vmin;
+      --w: 7vmin;
       --h: calc(var(--w) + 2vmin);
       position: absolute;
       top: 20%;
@@ -652,7 +652,7 @@
       height: var(--h);
       border-top-right-radius: var(--h);
       border-bottom-left-radius: var(--h);
-      background-image: linear-gradient(to top, rgba(71, 85, 105, 0.55), #cbd5e1, #f8fafc);
+      background-image: linear-gradient(to top, rgba(71, 85, 105, 0.5), #cbd5e1, #f8fafc);
     }
 
     .flower__line__leaf--1 { transform: rotate(70deg) rotateY(30deg); }
@@ -674,8 +674,8 @@
       position: absolute;
       bottom: 0;
       left: 50%;
-      width: 1.1vmin;
-      height: 1.1vmin;
+      width: 1vmin;
+      height: 1vmin;
       border-radius: 50%;
       filter: blur(0.2vmin);
       animation: light-ans 4s linear infinite backwards;
@@ -698,9 +698,9 @@
       --c: #64748b;
       position: absolute;
       bottom: 10vmin;
-      left: 48%;
+      left: 46%;
       transform-origin: bottom center;
-      transform: rotate(-24deg) rotateY(-20deg);
+      transform: rotate(-30deg) rotateY(-20deg);
       display: flex;
       flex-direction: column;
       align-items: flex-end;
@@ -712,7 +712,7 @@
       width: calc(var(--w) + 1vmin);
       height: var(--h);
       border-top-right-radius: 100%;
-      border-right: 0.8vmin solid var(--c);
+      border-right: 0.7vmin solid var(--c);
       transform: translate(-0.7vmin, 1vmin);
     }
 
@@ -720,28 +720,28 @@
       width: var(--w);
       height: 28vmin;
       border-bottom-left-radius: 100%;
-      border-left: 0.8vmin solid var(--c);
+      border-left: 0.7vmin solid var(--c);
     }
 
     .flower__grass {
       --c: #22c55e;
-      --line-w: 1.6vmin;
+      --line-w: 1.5vmin;
       position: absolute;
       bottom: 11vmin;
-      left: 44%;
+      left: 38%;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
       z-index: 20;
       transform-origin: bottom center;
-      transform: rotate(-36deg) rotateY(40deg);
+      transform: rotate(-42deg) rotateY(40deg);
     }
 
     .flower__grass--1 { animation: flower__grass-1 2s ease-out infinite; }
     .flower__grass--2 {
-      left: 54%;
+      left: 60%;
       bottom: 10vmin;
-      transform: scale(0.82) rotate(32deg) rotateY(40deg);
+      transform: scale(0.82) rotate(36deg) rotateY(40deg);
       animation: flower__grass-2 3s ease-out infinite;
     }
 
@@ -783,7 +783,7 @@
     .flower__g-right {
       position: absolute;
       bottom: 8vmin;
-      left: 46%;
+      left: 44%;
       transform-origin: bottom left;
     }
 
@@ -797,7 +797,7 @@
       animation: flower-g-right-ans 2.5s linear infinite;
     }
 
-    .flower__g-right--2 { left: 50%; bottom: 4vmin; transform: rotateY(180deg); }
+    .flower__g-right--2 { left: 53%; bottom: 4vmin; transform: rotateY(180deg); }
     .flower__g-right--2 .leaf {
       width: 18vmin;
       height: 48vmin;
@@ -818,7 +818,7 @@
     }
 
     .flower__g-front__line {
-      width: 0.4vmin;
+      width: 0.3vmin;
       height: 18vmin;
       background-color: #cbd5e1;
     }
@@ -898,22 +898,22 @@
     .flower__g-fr__leaf--7 { top: 32%; left: -10vmin; transform: rotate(15deg); animation: flower__g-fr-leaft-ans-1 0.5s 2.7s backwards; }
     .flower__g-fr__leaf--8 { top: 45%; left: -4vmin; transform: rotate(15deg); animation: flower__g-fr-leaft-ans-1 0.5s 2.9s backwards; }
 
-    /* Rumpun daun panjang dibuat rapat di sekitar tengah */
+    /* Daun panjang tersebar wajar ke kiri & kanan */
     .long-g {
       position: absolute;
-      bottom: 12vmin;
+      bottom: 10vmin;
       left: 50%;
       transform-origin: bottom center;
     }
 
-    .long-g--0 { left: 46%; bottom: 12vmin; }
-    .long-g--1 { left: 41%; bottom: 8vmin; transform: scale(0.92) rotate(-6deg); }
-    .long-g--2 { left: 37%; bottom: 6vmin; transform: scale(0.88) rotate(-10deg); }
-    .long-g--3 { left: 44%; bottom: 7vmin; transform: scale(0.85) rotate(-4deg); }
-    .long-g--4 { left: 52%; bottom: 7vmin; transform: scale(0.85) rotate(4deg); }
-    .long-g--5 { left: 56%; bottom: 8vmin; transform: scale(0.92) rotate(6deg); }
-    .long-g--6 { left: 60%; bottom: 6vmin; transform: scale(0.88) rotate(10deg); }
-    .long-g--7 { left: 50%; bottom: 11vmin; transform: scale(0.95) rotate(2deg); }
+    .long-g--0 { left: 42%; bottom: 11vmin; }
+    .long-g--1 { left: 33%; bottom: 7vmin; transform: scale(0.88) rotate(-8deg); }
+    .long-g--2 { left: 25%; bottom: 5vmin; transform: scale(0.82) rotate(-14deg); }
+    .long-g--3 { left: 37%; bottom: 6vmin; transform: scale(0.78) rotate(-5deg); }
+    .long-g--4 { left: 53%; bottom: 6vmin; transform: scale(0.78) rotate(5deg); }
+    .long-g--5 { left: 61%; bottom: 7vmin; transform: scale(0.88) rotate(8deg); }
+    .long-g--6 { left: 69%; bottom: 5vmin; transform: scale(0.82) rotate(14deg); }
+    .long-g--7 { left: 56%; bottom: 10vmin; transform: scale(0.9) rotate(4deg); }
 
     .long-g .leaf {
       --w: 14vmin;
@@ -972,8 +972,8 @@
       50% { transform: rotate(-25deg); }
     }
     @keyframes flower-g-long-ans {
-      0%, 100% { transform: rotate(-24deg) rotateY(-20deg); }
-      50% { transform: rotate(-27deg) rotateY(-20deg); }
+      0%, 100% { transform: rotate(-30deg) rotateY(-20deg); }
+      50% { transform: rotate(-32deg) rotateY(-20deg); }
     }
     @keyframes flower-g-right-ans {
       0%, 100% { transform: rotate(20deg); }
@@ -984,12 +984,12 @@
       50% { transform: rotateY(180deg) rotate(-10deg); }
     }
     @keyframes flower__grass-1 {
-      0%, 100% { transform: rotate(-36deg) rotateY(40deg); }
-      50% { transform: rotate(-40deg) rotateY(40deg); }
+      0%, 100% { transform: rotate(-42deg) rotateY(40deg); }
+      50% { transform: rotate(-45deg) rotateY(40deg); }
     }
     @keyframes flower__grass-2 {
-      0%, 100% { transform: scale(0.82) rotate(32deg) rotateY(40deg); }
-      50% { transform: scale(0.82) rotate(28deg) rotateY(40deg); }
+      0%, 100% { transform: scale(0.82) rotate(36deg) rotateY(40deg); }
+      50% { transform: scale(0.82) rotate(32deg) rotateY(40deg); }
     }
     @keyframes flower__grass-leaf-1 { 0% { transform: scale(0); } }
     @keyframes flower__grass-leaf-2 { 0% { transform: scale(0); } }
@@ -1016,12 +1016,12 @@
       50% { transform: translateX(-50%) rotate(-2deg); }
     }
     @keyframes moving-flower-2 {
-      0%, 100% { transform: translateX(-50%) rotate(11deg) scale(0.92); }
-      50% { transform: translateX(-50%) rotate(8deg) scale(0.92); }
+      0%, 100% { transform: translateX(-50%) rotate(18deg) scale(0.92); }
+      50% { transform: translateX(-50%) rotate(14deg) scale(0.92); }
     }
     @keyframes moving-flower-3 {
-      0%, 100% { transform: translateX(-50%) rotate(-12deg) scale(0.9); }
-      50% { transform: translateX(-50%) rotate(-9deg) scale(0.9); }
+      0%, 100% { transform: translateX(-50%) rotate(-18deg) scale(0.9); }
+      50% { transform: translateX(-50%) rotate(-14deg) scale(0.9); }
     }
     @keyframes light-ans {
       0% { opacity: 0; transform: translateY(0); }
@@ -1042,7 +1042,7 @@
         transform: translateX(50%);
       }
       .flowers {
-        transform: scale(0.78);
+        transform: scale(0.76);
       }
     }
   </style>
