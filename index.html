@@ -454,18 +454,20 @@
       100% { opacity: 0; transform: translate(var(--dx2), var(--dy2)) scale(0.2); }
     }
 
-    /* Panel Bunga (tanpa animasi sobekan) */
+    /* ==========================================
+       FLOWERS: Animasi Tumbuh & Mekar
+       ========================================== */
     .flowers-panel {
       position: fixed;
       right: 5vw;
       bottom: 0;
       width: min(46vw, 480px);
-      height: 68vh;
+      height: 70vh;
       z-index: 25;
       opacity: 0;
       pointer-events: none;
-      transform: translateY(24px) scale(0.88);
-      transition: opacity 0.85s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.6s ease;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -474,15 +476,24 @@
 
     .flowers-panel.show {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
     }
 
     .flowers {
       position: relative;
-      transform: scale(0.8);
+      transform: scale(0.82);
       transform-origin: bottom center;
       width: 100%;
       height: 100%;
+    }
+
+    /* Saat belum aktif (.bloom-ready belum dipasang), animasi tumbuh/mekar dijeda */
+    .flowers-panel:not(.bloom-ready) .flower__line,
+    .flowers-panel:not(.bloom-ready) .flower__leafs,
+    .flowers-panel:not(.bloom-ready) .flower__grass,
+    .flowers-panel:not(.bloom-ready) .flower__g-long__top,
+    .flowers-panel:not(.bloom-ready) .flower__light {
+      animation-play-state: paused !important;
     }
 
     .flower {
@@ -495,24 +506,53 @@
 
     .flower--1 {
       transform: translateX(-50%) rotate(2deg);
-      animation: moving-flower-1 4s linear infinite;
+      animation: moving-flower-1 4s ease-in-out infinite 1.8s;
     }
 
     .flower--2 {
       left: 34%;
       transform: rotate(-18deg) scale(0.82);
-      animation: moving-flower-2 4s linear infinite;
+      animation: moving-flower-2 4s ease-in-out infinite 2.1s;
     }
 
     .flower--3 {
       left: 66%;
       transform: rotate(20deg) scale(0.78);
-      animation: moving-flower-3 4s linear infinite;
+      animation: moving-flower-3 4s ease-in-out infinite 2.4s;
     }
 
+    /* Batang tumbuh dari bawah ke atas */
+    .flower__line {
+      height: 250px;
+      width: 8px;
+      background-image: linear-gradient(to top, #14757a, #39c6d6, #a7ffee);
+      border-radius: 6px;
+      margin: 0 auto;
+      position: relative;
+      transform-origin: bottom center;
+      animation: grow-stem 1.1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .flower--2 .flower__line {
+      height: 195px;
+      animation-delay: 0.25s;
+    }
+
+    .flower--3 .flower__line {
+      height: 180px;
+      animation-delay: 0.45s;
+    }
+
+    /* Kelopak mekar setelah batang tumbuh */
     .flower__leafs {
       position: relative;
+      transform-origin: bottom center;
+      animation: blooming-flower 1.15s cubic-bezier(0.34, 1.45, 0.64, 1) backwards;
     }
+
+    .flower__leafs--1 { animation-delay: 0.85s; }
+    .flower__leafs--2 { animation-delay: 1.1s; }
+    .flower__leafs--3 { animation-delay: 1.3s; }
 
     .flower__leaf {
       position: absolute;
@@ -569,26 +609,14 @@
       animation: light-ans 3.5s linear infinite;
     }
 
-    .flower__light--1 { transform: translateX(-45px); animation-delay: 0.2s; }
-    .flower__light--2 { transform: translateX(45px); animation-delay: 0.6s; }
-    .flower__light--3 { transform: translateX(-28px) translateY(-18px); animation-delay: 1.0s; }
-    .flower__light--4 { transform: translateX(28px) translateY(-18px); animation-delay: 1.4s; }
-    .flower__light--5 { transform: translateX(-14px) translateY(-32px); animation-delay: 1.8s; }
-    .flower__light--6 { transform: translateX(14px) translateY(-32px); animation-delay: 2.2s; }
-    .flower__light--7 { transform: translateX(0px) translateY(-42px); animation-delay: 2.6s; }
-    .flower__light--8 { transform: translateX(0px) translateY(-12px); animation-delay: 3.0s; }
-
-    .flower__line {
-      height: 250px;
-      width: 8px;
-      background-image: linear-gradient(to top, #14757a, #39c6d6, #a7ffee);
-      border-radius: 6px;
-      margin: 0 auto;
-      position: relative;
-    }
-
-    .flower--2 .flower__line { height: 195px; }
-    .flower--3 .flower__line { height: 180px; }
+    .flower__light--1 { transform: translateX(-45px); animation-delay: 1.2s; }
+    .flower__light--2 { transform: translateX(45px); animation-delay: 1.5s; }
+    .flower__light--3 { transform: translateX(-28px) translateY(-18px); animation-delay: 1.8s; }
+    .flower__light--4 { transform: translateX(28px) translateY(-18px); animation-delay: 2.1s; }
+    .flower__light--5 { transform: translateX(-14px) translateY(-32px); animation-delay: 2.4s; }
+    .flower__light--6 { transform: translateX(14px) translateY(-32px); animation-delay: 2.7s; }
+    .flower__light--7 { transform: translateX(0px) translateY(-42px); animation-delay: 3.0s; }
+    .flower__light--8 { transform: translateX(0px) translateY(-12px); animation-delay: 3.3s; }
 
     .flower__line__leaf {
       position: absolute;
@@ -623,11 +651,44 @@
       border-top-left-radius: 100%;
       background: linear-gradient(to top, #064e3b, #22c55e);
       transform-origin: bottom center;
-      animation: grass-move 3.2s ease-in-out infinite;
+      animation: grow-grass 1s ease-out backwards, grass-move 3.2s ease-in-out infinite 1s;
     }
 
     .flower__grass--1 { left: 32px; transform: rotate(-16deg); }
-    .flower__grass--2 { right: 32px; height: 95px; transform: rotate(18deg); animation-delay: -1.2s; }
+    .flower__grass--2 { right: 32px; height: 95px; transform: rotate(18deg); animation-delay: 0.2s, -1.2s; }
+
+    @keyframes grow-stem {
+      0% {
+        transform: scaleY(0);
+        opacity: 0;
+      }
+      100% {
+        transform: scaleY(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes blooming-flower {
+      0% {
+        transform: scale(0) rotate(-15deg);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes grow-grass {
+      0% {
+        transform: scaleY(0);
+        opacity: 0;
+      }
+      100% {
+        transform: scaleY(1);
+        opacity: 1;
+      }
+    }
 
     @keyframes moving-flower-1 {
       0%, 100% { transform: translateX(-50%) rotate(2deg); }
@@ -663,10 +724,13 @@
         bottom: 0;
         width: 92vw;
         height: 36vh;
-        transform: translateX(50%) translateY(20px) scale(0.75);
+        transform: translateX(50%) translateY(20px);
       }
       .flowers-panel.show {
-        transform: translateX(50%) translateY(0) scale(0.85);
+        transform: translateX(50%) translateY(0);
+      }
+      .flowers {
+        transform: scale(0.68);
       }
     }
   </style>
@@ -988,6 +1052,14 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
       collectBtnTimer = null;
     }
 
+    function triggerFlowerGrowAndBloom() {
+      roseContainer.classList.remove('bloom-ready');
+      // Paksa reflow supaya animasi tumbuh & mekar diputar ulang dari awal
+      void roseContainer.offsetWidth;
+      roseContainer.classList.add('show', 'bloom-ready');
+      roseContainer.setAttribute('aria-hidden', 'false');
+    }
+
     setTimeout(() => {
       envelopeWrapper.classList.add('floating');
       promptText.classList.add('show');
@@ -1087,8 +1159,7 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
       isCollected = true;
       btnCollect.classList.remove('show');
       stage.classList.add('shifted');
-      roseContainer.classList.add('show');
-      roseContainer.setAttribute('aria-hidden', 'false');
+      triggerFlowerGrowAndBloom();
       spawnSprinkleBurst(16);
     });
 
@@ -1117,7 +1188,7 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
       parchment.setAttribute('aria-hidden', 'true');
       letterStack.classList.remove('opened');
       stage.classList.remove('shifted');
-      roseContainer.classList.remove('show');
+      roseContainer.classList.remove('show', 'bloom-ready');
       roseContainer.setAttribute('aria-hidden', 'true');
 
       setTimeout(() => {
