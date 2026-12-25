@@ -2,8 +2,9 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Surat Magis Untukmu</title>
+  <title>Surat Magis & FLOWERS</title>
   <style>
     :root {
       --gold: #e8c37a;
@@ -42,6 +43,7 @@
       z-index: 1;
     }
 
+    /* Naga Melintas & Trail Tulisan */
     .dragon-layer {
       position: fixed;
       inset: 0;
@@ -114,6 +116,7 @@
       50% { transform: rotate(-7deg); }
     }
 
+    /* Tombol Musik */
     .music-control {
       position: fixed;
       top: 20px;
@@ -156,6 +159,7 @@
       50% { height: 12px; opacity: 1; }
     }
 
+    /* Stage Utama */
     .stage {
       position: relative;
       z-index: 10;
@@ -170,7 +174,7 @@
     }
 
     .stage.shifted {
-      transform: translateX(-18vw);
+      transform: translateX(-22vw);
     }
 
     .prompt-text {
@@ -210,10 +214,10 @@
       transition: opacity 0.45s ease, transform 0.55s ease;
     }
 
-    .envelope-wrapper.hidden-for-split {
+    .envelope-wrapper.hidden-for-open {
       opacity: 0;
       pointer-events: none;
-      transform: scale(0.95);
+      transform: scale(0.92);
     }
 
     @keyframes envelopeArrive {
@@ -436,49 +440,6 @@
       display: inline-block;
     }
 
-    .split-shards-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 25;
-      overflow: hidden;
-    }
-
-    .split-shard {
-      position: fixed;
-      border-radius: 6px;
-      background: linear-gradient(160deg, #9e231d 0%, var(--crimson) 55%, var(--crimson-dark) 100%);
-      border: 1px solid rgba(232, 195, 122, 0.65);
-      transition: left 0.78s ease, top 0.78s ease, width 0.78s ease, height 0.78s ease, transform 0.78s ease, opacity 0.6s ease;
-    }
-
-    .rose-container {
-      position: fixed;
-      right: 12vw;
-      top: 50%;
-      transform: translateY(-50%) scale(0.65);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 18;
-      filter: drop-shadow(0 0 24px rgba(168, 85, 247, 0.75));
-      transition: opacity 0.9s ease, transform 1s ease;
-    }
-
-    .rose-container.show {
-      opacity: 1;
-      transform: translateY(-50%) scale(1);
-    }
-
-    .purple-flame {
-      transform-origin: center bottom;
-      animation: flameFlicker 1.9s ease-in-out infinite alternate;
-    }
-
-    @keyframes flameFlicker {
-      0% { transform: scaleY(0.94); opacity: 0.85; }
-      100% { transform: scaleY(1.06); opacity: 1; }
-    }
-
     .sprinkle {
       position: fixed;
       pointer-events: none;
@@ -491,6 +452,222 @@
       0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
       20% { opacity: 1; transform: translate(var(--dx1), var(--dy1)) scale(1.15); }
       100% { opacity: 0; transform: translate(var(--dx2), var(--dy2)) scale(0.2); }
+    }
+
+    /* Panel Bunga (tanpa animasi sobekan) */
+    .flowers-panel {
+      position: fixed;
+      right: 5vw;
+      bottom: 0;
+      width: min(46vw, 480px);
+      height: 68vh;
+      z-index: 25;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(24px) scale(0.88);
+      transition: opacity 0.85s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .flowers-panel.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .flowers {
+      position: relative;
+      transform: scale(0.8);
+      transform-origin: bottom center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .flower {
+      position: absolute;
+      bottom: 10%;
+      left: 50%;
+      transform-origin: bottom center;
+      z-index: 10;
+    }
+
+    .flower--1 {
+      transform: translateX(-50%) rotate(2deg);
+      animation: moving-flower-1 4s linear infinite;
+    }
+
+    .flower--2 {
+      left: 34%;
+      transform: rotate(-18deg) scale(0.82);
+      animation: moving-flower-2 4s linear infinite;
+    }
+
+    .flower--3 {
+      left: 66%;
+      transform: rotate(20deg) scale(0.78);
+      animation: moving-flower-3 4s linear infinite;
+    }
+
+    .flower__leafs {
+      position: relative;
+    }
+
+    .flower__leaf {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 56px;
+      height: 92px;
+      border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+      background-image: linear-gradient(to top, #54b8aa, #a7ffee);
+      transform-origin: bottom center;
+      opacity: 0.95;
+      box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.55);
+    }
+
+    .flower__leaf--1 { transform: translateX(-50%) rotate(-32deg); }
+    .flower__leaf--2 { transform: translateX(-50%) rotate(32deg); }
+    .flower__leaf--3 { transform: translateX(-50%) rotate(-12deg) scaleY(1.08); }
+    .flower__leaf--4 { transform: translateX(-50%) rotate(12deg) scaleY(1.08); }
+
+    .flower__white-circle {
+      position: absolute;
+      left: 50%;
+      top: -12px;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: #fff;
+      box-shadow: 0 0 18px rgba(255, 240, 150, 0.9);
+      z-index: 4;
+    }
+
+    .flower__white-circle::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(#ffeb3b, #f59e0b);
+    }
+
+    .flower__light {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #fff59d;
+      box-shadow: 0 0 10px #ffee58;
+      animation: light-ans 3.5s linear infinite;
+    }
+
+    .flower__light--1 { transform: translateX(-45px); animation-delay: 0.2s; }
+    .flower__light--2 { transform: translateX(45px); animation-delay: 0.6s; }
+    .flower__light--3 { transform: translateX(-28px) translateY(-18px); animation-delay: 1.0s; }
+    .flower__light--4 { transform: translateX(28px) translateY(-18px); animation-delay: 1.4s; }
+    .flower__light--5 { transform: translateX(-14px) translateY(-32px); animation-delay: 1.8s; }
+    .flower__light--6 { transform: translateX(14px) translateY(-32px); animation-delay: 2.2s; }
+    .flower__light--7 { transform: translateX(0px) translateY(-42px); animation-delay: 2.6s; }
+    .flower__light--8 { transform: translateX(0px) translateY(-12px); animation-delay: 3.0s; }
+
+    .flower__line {
+      height: 250px;
+      width: 8px;
+      background-image: linear-gradient(to top, #14757a, #39c6d6, #a7ffee);
+      border-radius: 6px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .flower--2 .flower__line { height: 195px; }
+    .flower--3 .flower__line { height: 180px; }
+
+    .flower__line__leaf {
+      position: absolute;
+      width: 34px;
+      height: 16px;
+      border-radius: 0 100% 0 100%;
+      background-image: linear-gradient(to top, rgba(20, 117, 122, 0.6), #39c6d6);
+    }
+
+    .flower__line__leaf--1 { left: 4px; top: 35%; transform: rotate(-28deg); }
+    .flower__line__leaf--2 { right: 4px; top: 48%; transform: rotate(28deg) scaleX(-1); }
+    .flower__line__leaf--3 { left: 4px; top: 62%; transform: rotate(-24deg); }
+    .flower__line__leaf--4 { right: 4px; top: 74%; transform: rotate(24deg) scaleX(-1); }
+    .flower__line__leaf--5 { left: 4px; top: 22%; transform: rotate(-30deg); }
+    .flower__line__leaf--6 { right: 4px; top: 28%; transform: rotate(30deg) scaleX(-1); }
+
+    .growing-grass {
+      position: absolute;
+      bottom: 8%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 280px;
+      height: 120px;
+      pointer-events: none;
+    }
+
+    .flower__grass {
+      position: absolute;
+      bottom: 0;
+      width: 14px;
+      height: 110px;
+      border-top-left-radius: 100%;
+      background: linear-gradient(to top, #064e3b, #22c55e);
+      transform-origin: bottom center;
+      animation: grass-move 3.2s ease-in-out infinite;
+    }
+
+    .flower__grass--1 { left: 32px; transform: rotate(-16deg); }
+    .flower__grass--2 { right: 32px; height: 95px; transform: rotate(18deg); animation-delay: -1.2s; }
+
+    @keyframes moving-flower-1 {
+      0%, 100% { transform: translateX(-50%) rotate(2deg); }
+      50% { transform: translateX(-50%) rotate(-2deg); }
+    }
+
+    @keyframes moving-flower-2 {
+      0%, 100% { transform: rotate(-18deg) scale(0.82); }
+      50% { transform: rotate(-22deg) scale(0.82); }
+    }
+
+    @keyframes moving-flower-3 {
+      0%, 100% { transform: rotate(20deg) scale(0.78); }
+      50% { transform: rotate(16deg) scale(0.78); }
+    }
+
+    @keyframes light-ans {
+      0%, 100% { opacity: 0.25; transform: translateY(0) scale(0.8); }
+      50% { opacity: 1; transform: translateY(-10px) scale(1.2); }
+    }
+
+    @keyframes grass-move {
+      0%, 100% { transform: rotate(-14deg); }
+      50% { transform: rotate(-20deg); }
+    }
+
+    @media (max-width: 768px) {
+      .stage.shifted {
+        transform: translateY(-20vh);
+      }
+      .flowers-panel {
+        right: 50%;
+        bottom: 0;
+        width: 92vw;
+        height: 36vh;
+        transform: translateX(50%) translateY(20px) scale(0.75);
+      }
+      .flowers-panel.show {
+        transform: translateX(50%) translateY(0) scale(0.85);
+      }
     }
   </style>
 </head>
@@ -567,15 +744,87 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
     </div>
   </main>
 
-  <div id="splitShardsLayer" class="split-shards-layer" aria-hidden="true"></div>
+  <div id="roseContainer" class="flowers-panel" aria-hidden="true">
+    <div class="flowers">
+      <div class="flower flower--1">
+        <div class="flower__leafs flower__leafs--1">
+          <div class="flower__leaf flower__leaf--1"></div>
+          <div class="flower__leaf flower__leaf--2"></div>
+          <div class="flower__leaf flower__leaf--3"></div>
+          <div class="flower__leaf flower__leaf--4"></div>
+          <div class="flower__white-circle"></div>
+          <div class="flower__light flower__light--1"></div>
+          <div class="flower__light flower__light--2"></div>
+          <div class="flower__light flower__light--3"></div>
+          <div class="flower__light flower__light--4"></div>
+          <div class="flower__light flower__light--5"></div>
+          <div class="flower__light flower__light--6"></div>
+          <div class="flower__light flower__light--7"></div>
+          <div class="flower__light flower__light--8"></div>
+        </div>
+        <div class="flower__line">
+          <div class="flower__line__leaf flower__line__leaf--1"></div>
+          <div class="flower__line__leaf flower__line__leaf--2"></div>
+          <div class="flower__line__leaf flower__line__leaf--3"></div>
+          <div class="flower__line__leaf flower__line__leaf--4"></div>
+          <div class="flower__line__leaf flower__line__leaf--5"></div>
+          <div class="flower__line__leaf flower__line__leaf--6"></div>
+        </div>
+      </div>
 
-  <div id="roseContainer" class="rose-container" aria-hidden="true">
-    <svg width="220" height="280" viewBox="0 0 220 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path class="purple-flame" d="M110 8 C135 45, 168 62, 162 118 C156 148, 64 148, 58 118 C52 62, 85 45, 110 8 Z" fill="#a855f7" opacity="0.8"/>
-      <path d="M110 145 C106 185, 116 225, 108 268" stroke="#166534" stroke-width="7" stroke-linecap="round"/>
-      <path d="M74 116 C62 96, 82 78, 110 86 C138 78, 158 96, 146 116 C140 138, 80 138, 74 116 Z" fill="#7e22ce" stroke="#f3e8ff" stroke-width="0.8"/>
-      <circle cx="110" cy="112" r="14" fill="#e879f9"/>
-    </svg>
+      <div class="flower flower--2">
+        <div class="flower__leafs flower__leafs--2">
+          <div class="flower__leaf flower__leaf--1"></div>
+          <div class="flower__leaf flower__leaf--2"></div>
+          <div class="flower__leaf flower__leaf--3"></div>
+          <div class="flower__leaf flower__leaf--4"></div>
+          <div class="flower__white-circle"></div>
+          <div class="flower__light flower__light--1"></div>
+          <div class="flower__light flower__light--2"></div>
+          <div class="flower__light flower__light--3"></div>
+          <div class="flower__light flower__light--4"></div>
+          <div class="flower__light flower__light--5"></div>
+          <div class="flower__light flower__light--6"></div>
+          <div class="flower__light flower__light--7"></div>
+          <div class="flower__light flower__light--8"></div>
+        </div>
+        <div class="flower__line">
+          <div class="flower__line__leaf flower__line__leaf--1"></div>
+          <div class="flower__line__leaf flower__line__leaf--2"></div>
+          <div class="flower__line__leaf flower__line__leaf--3"></div>
+          <div class="flower__line__leaf flower__line__leaf--4"></div>
+        </div>
+      </div>
+
+      <div class="flower flower--3">
+        <div class="flower__leafs flower__leafs--3">
+          <div class="flower__leaf flower__leaf--1"></div>
+          <div class="flower__leaf flower__leaf--2"></div>
+          <div class="flower__leaf flower__leaf--3"></div>
+          <div class="flower__leaf flower__leaf--4"></div>
+          <div class="flower__white-circle"></div>
+          <div class="flower__light flower__light--1"></div>
+          <div class="flower__light flower__light--2"></div>
+          <div class="flower__light flower__light--3"></div>
+          <div class="flower__light flower__light--4"></div>
+          <div class="flower__light flower__light--5"></div>
+          <div class="flower__light flower__light--6"></div>
+          <div class="flower__light flower__light--7"></div>
+          <div class="flower__light flower__light--8"></div>
+        </div>
+        <div class="flower__line">
+          <div class="flower__line__leaf flower__line__leaf--1"></div>
+          <div class="flower__line__leaf flower__line__leaf--2"></div>
+          <div class="flower__line__leaf flower__line__leaf--3"></div>
+          <div class="flower__line__leaf flower__line__leaf--4"></div>
+        </div>
+      </div>
+
+      <div class="growing-grass">
+        <div class="flower__grass flower__grass--1"></div>
+        <div class="flower__grass flower__grass--2"></div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -723,27 +972,18 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
     const btnEdit = document.getElementById('btnEdit');
     const btnCollect = document.getElementById('btnCollect');
     const btnClose = document.getElementById('btnClose');
-    const splitShardsLayer = document.getElementById('splitShardsLayer');
     const roseContainer = document.getElementById('roseContainer');
     const dragonFlyer = document.getElementById('dragonFlyer');
 
     let isLetterOpen = false;
-    let isSplitting = false;
     let isCollected = false;
     let sprinkleInterval = null;
     let collectBtnTimer = null;
-    let sequenceTimers = [];
-    let activeShards = [];
+    let openTimers = [];
 
-    function scheduleTimer(fn, delay) {
-      const id = setTimeout(fn, delay);
-      sequenceTimers.push(id);
-      return id;
-    }
-
-    function clearSequenceTimers() {
-      sequenceTimers.forEach((id) => clearTimeout(id));
-      sequenceTimers = [];
+    function clearOpenTimers() {
+      openTimers.forEach((id) => clearTimeout(id));
+      openTimers = [];
       clearTimeout(collectBtnTimer);
       collectBtnTimer = null;
     }
@@ -752,11 +992,11 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
       envelopeWrapper.classList.add('floating');
       promptText.classList.add('show');
       buttonsContainer.classList.add('show');
-    }, 1200);
+    }, 1000);
 
     setTimeout(() => {
       if (dragonFlyer) dragonFlyer.classList.add('animate');
-    }, 2000);
+    }, 1800);
 
     function moveNoButton() {
       const padding = 24;
@@ -797,101 +1037,30 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
       }
     }
 
-    function clearShards() {
-      splitShardsLayer.innerHTML = '';
-      activeShards = [];
-    }
+    function revealLetterNow() {
+      if (isLetterOpen) return;
+      clearOpenTimers();
+      clearInterval(sprinkleInterval);
 
-    function makeShardElement(left, top, width, height, rot = 0) {
-      const el = document.createElement('div');
-      el.className = 'split-shard';
-      el.style.left = `${left}px`;
-      el.style.top = `${top}px`;
-      el.style.width = `${width}px`;
-      el.style.height = `${height}px`;
-      el.style.transform = `rotate(${rot}deg)`;
-      splitShardsLayer.appendChild(el);
-      return el;
-    }
+      envelopeWrapper.classList.remove('floating');
+      envelopeWrapper.classList.add('hidden-for-open');
+      letterStack.classList.add('opened');
+      parchment.classList.add('revealed');
+      parchment.setAttribute('aria-hidden', 'false');
+      isLetterOpen = true;
 
-    function splitShardIntoTwo(shardData, generation) {
-      const { el, left, top, width, height, rot } = shardData;
-      const splitHorizontal = generation % 2 === 1;
-      const gap = 16 + generation * 10;
-      let aLeft, aTop, aWidth, aHeight, aRot, bLeft, bTop, bWidth, bHeight, bRot;
+      spawnSprinkleBurst(18);
+      sprinkleInterval = setInterval(() => spawnSprinkleBurst(2), 450);
 
-      if (splitHorizontal) {
-        aWidth = bWidth = Math.max(14, width / 2 - 2);
-        aHeight = bHeight = height;
-        aLeft = Math.max(12, left - gap);
-        bLeft = Math.min(window.innerWidth - bWidth - 12, left + width / 2 + gap);
-        aTop = bTop = Math.max(12, top);
-        aRot = rot - 14;
-        bRot = rot + 14;
-      } else {
-        aWidth = bWidth = width;
-        aHeight = bHeight = Math.max(12, height / 2 - 2);
-        aTop = Math.max(12, top - gap);
-        bTop = Math.min(window.innerHeight - bHeight - 12, top + height / 2 + gap);
-        aLeft = bLeft = Math.max(12, left);
-        aRot = rot + 12;
-        bRot = rot - 12;
-      }
-
-      requestAnimationFrame(() => {
-        el.style.left = `${aLeft}px`;
-        el.style.top = `${aTop}px`;
-        el.style.width = `${aWidth}px`;
-        el.style.height = `${aHeight}px`;
-        el.style.transform = `rotate(${aRot}deg)`;
-      });
-
-      const elB = makeShardElement(
-        splitHorizontal ? left + width / 2 : left,
-        splitHorizontal ? top : top + height / 2,
-        bWidth,
-        bHeight,
-        rot
-      );
-
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          elB.style.left = `${bLeft}px`;
-          elB.style.top = `${bTop}px`;
-          elB.style.width = `${bWidth}px`;
-          elB.style.height = `${bHeight}px`;
-          elB.style.transform = `rotate(${bRot}deg)`;
-        });
-      });
-
-      return [
-        { el, left: aLeft, top: aTop, width: aWidth, height: aHeight, rot: aRot },
-        { el: elB, left: bLeft, top: bTop, width: bWidth, height: bHeight, rot: bRot }
-      ];
-    }
-
-    function runBinaryTearSequence(maxGenerations = 3) {
-      clearShards();
-      const rect = envelopeWrapper.getBoundingClientRect();
-      const initialEl = makeShardElement(rect.left, rect.top, rect.width, rect.height, 0);
-      let currentList = [{ el: initialEl, left: rect.left, top: rect.top, width: rect.width, height: rect.height, rot: 0 }];
-      activeShards = currentList;
-
-      for (let gen = 1; gen <= maxGenerations; gen++) {
-        scheduleTimer(() => {
-          const nextList = [];
-          currentList.forEach((item) => nextList.push(...splitShardIntoTwo(item, gen)));
-          currentList = nextList;
-          activeShards = currentList;
-        }, (gen - 1) * 2800);
-      }
+      collectBtnTimer = setTimeout(() => {
+        btnCollect.classList.add('show');
+      }, 5000);
     }
 
     btnOpen.addEventListener('click', () => {
-      if (isLetterOpen || isSplitting) return;
-      isSplitting = true;
+      if (isLetterOpen) return;
       isCollected = false;
-      clearSequenceTimers();
+      clearOpenTimers();
       clearInterval(sprinkleInterval);
       startBackgroundMusic();
 
@@ -899,24 +1068,18 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
       buttonsContainer.classList.remove('show');
       btnNo.style.display = 'none';
 
-      envelopeWrapper.classList.remove('floating');
-      envelopeWrapper.classList.add('hidden-for-split');
-      runBinaryTearSequence(3);
+      const t = setTimeout(revealLetterNow, 800);
+      openTimers.push(t);
+    });
 
-      scheduleTimer(() => {
-        letterStack.classList.add('opened');
-        parchment.classList.add('revealed');
-        parchment.setAttribute('aria-hidden', 'false');
-        isLetterOpen = true;
-        isSplitting = false;
-
-        spawnSprinkleBurst(18);
-        sprinkleInterval = setInterval(() => spawnSprinkleBurst(2), 450);
-
-        collectBtnTimer = setTimeout(() => {
-          btnCollect.classList.add('show');
-        }, 5000);
-      }, 10000);
+    envelopeWrapper.addEventListener('click', () => {
+      if (!isLetterOpen) {
+        startBackgroundMusic();
+        promptText.classList.remove('show');
+        buttonsContainer.classList.remove('show');
+        btnNo.style.display = 'none';
+        revealLetterNow();
+      }
     });
 
     btnCollect.addEventListener('click', () => {
@@ -924,26 +1087,9 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
       isCollected = true;
       btnCollect.classList.remove('show');
       stage.classList.add('shifted');
-
-      const targetX = window.innerWidth * 0.58;
-      const targetY = window.innerHeight * 0.5;
-
-      activeShards.forEach((shard, idx) => {
-        requestAnimationFrame(() => {
-          shard.el.style.left = `${targetX - 10}px`;
-          shard.el.style.top = `${targetY - 10}px`;
-          shard.el.style.width = '20px';
-          shard.el.style.height = '20px';
-          shard.el.style.transform = `rotate(${idx * 45}deg) scale(0.4)`;
-          shard.el.style.opacity = '0';
-        });
-      });
-
-      scheduleTimer(() => {
-        roseContainer.classList.add('show');
-        roseContainer.setAttribute('aria-hidden', 'false');
-        spawnSprinkleBurst(16);
-      }, 950);
+      roseContainer.classList.add('show');
+      roseContainer.setAttribute('aria-hidden', 'false');
+      spawnSprinkleBurst(16);
     });
 
     btnEdit.addEventListener('click', () => {
@@ -960,10 +1106,9 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
 
     btnClose.addEventListener('click', () => {
       isLetterOpen = false;
-      isSplitting = false;
       isCollected = false;
       clearInterval(sprinkleInterval);
-      clearSequenceTimers();
+      clearOpenTimers();
 
       letterBody.setAttribute('contenteditable', 'false');
       btnEdit.textContent = '✎ Edit Pesan';
@@ -974,10 +1119,9 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
       stage.classList.remove('shifted');
       roseContainer.classList.remove('show');
       roseContainer.setAttribute('aria-hidden', 'true');
-      clearShards();
 
       setTimeout(() => {
-        envelopeWrapper.classList.remove('hidden-for-split');
+        envelopeWrapper.classList.remove('hidden-for-open');
         envelopeWrapper.classList.add('floating');
         btnNo.classList.remove('evading');
         btnNo.style.left = '';
