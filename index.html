@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surat Magis Untukmu</title>
+  <style>
+    :root {
+      --gold: #e8c37a;
+      --gold-light: #fff0b8;
+      --crimson: #8c1d18;
+      --crimson-dark: #570e0b;
+      --parchment-bg: #f4e4c1;
+      --parchment-edge: #c9a769;
+      --ink: #2c1b0e;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(232, 195, 122, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 35%, #2f2152 0%, #17102c 50%, #090612 100%);
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--gold-light);
+      user-select: none;
+    }
+
+    #sparkle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .dragon-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .dragon-flyer {
+      position: fixed;
+      top: 16%;
+      left: -460px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      filter: drop-shadow(0 0 14px rgba(232, 195, 122, 0.75));
+    }
+
+    .dragon-flyer.animate {
+      animation: dragonFlight 14s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    .dragon-svg {
+      width: 150px;
+      height: auto;
+      flex-shrink: 0;
+      animation: dragonBob 1.8s ease-in-out infinite;
+    }
+
+    .dragon-wing-front {
+      transform-origin: 98px 62px;
+      animation: wingFlapFront 0.65s ease-in-out infinite;
+    }
+
+    .dragon-wing-back {
+      transform-origin: 88px 58px;
+      animation: wingFlapBack 0.65s ease-in-out infinite 0.08s;
+    }
+
+    .dragon-trail-text {
+      font-style: italic;
+      font-size: 26px;
+      color: #fff3c4;
+      white-space: nowrap;
+      text-shadow: 0 0 12px rgba(232, 195, 122, 0.9), 0 2px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    @keyframes dragonFlight {
+      0% { left: -460px; top: 20%; opacity: 0; }
+      8% { opacity: 1; }
+      35% { top: 12%; }
+      65% { top: 22%; }
+      92% { opacity: 1; }
+      100% { left: calc(100vw + 120px); top: 15%; opacity: 0; }
+    }
+
+    @keyframes dragonBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes wingFlapFront {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-10deg); }
+    }
+
+    @keyframes wingFlapBack {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-7deg); }
+    }
+
+    .music-control {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(20, 14, 38, 0.85);
+      border: 1px solid rgba(232, 195, 122, 0.55);
+      color: var(--gold-light);
+      font-family: Georgia, serif;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .eq-bars span {
+      display: block;
+      width: 2.5px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .music-control.playing .eq-bars span:nth-child(1) { animation: eqBounce 0.9s ease-in-out infinite; }
+    .music-control.playing .eq-bars span:nth-child(2) { animation: eqBounce 0.7s ease-in-out infinite 0.15s; }
+    .music-control.playing .eq-bars span:nth-child(3) { animation: eqBounce 1.1s ease-in-out infinite 0.3s; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 3px; opacity: 0.6; }
+      50% { height: 12px; opacity: 1; }
+    }
+
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stage.shifted {
+      transform: translateX(-18vw);
+    }
+
+    .prompt-text {
+      font-style: italic;
+      font-size: clamp(28px, 4.5vw, 44px);
+      color: var(--gold-light);
+      text-align: center;
+      margin: 0 0 20px;
+      text-shadow: 0 0 18px rgba(232, 195, 122, 0.55);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .prompt-text.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-stack {
+      position: relative;
+      width: min(90vw, 520px);
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      z-index: 4;
+      width: min(82vw, 340px);
+      height: min(54vw, 220px);
+      cursor: pointer;
+      filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.75));
+      animation: envelopeArrive 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: opacity 0.45s ease, transform 0.55s ease;
+    }
+
+    .envelope-wrapper.hidden-for-split {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.95);
+    }
+
+    @keyframes envelopeArrive {
+      0% { opacity: 0; transform: translateY(80px) scale(0.84); }
+      65% { opacity: 1; transform: translateY(-8px) scale(1.02); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .envelope-wrapper.floating {
+      animation: envelopeFloat 3.6s ease-in-out infinite;
+    }
+
+    @keyframes envelopeFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(160deg, #9e231d 0%, var(--crimson) 55%, var(--crimson-dark) 100%);
+      border: 1.5px solid rgba(232, 195, 122, 0.65);
+    }
+
+    .pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .pocket::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(15deg, #6e1410 0%, #9c221c 50%, #7a1712 100%);
+      clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #b52b24 0%, #871a15 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.85s ease;
+      z-index: 3;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 46px;
+      height: 46px;
+      transform: translate(-50%, -42%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f5d78e 0%, var(--gold) 50%, #9e7428 100%);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5c120e;
+      font-size: 18px;
+    }
+
+    .wax-seal::before {
+      content: '✦';
+    }
+
+    .letter-stack.opened .flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .letter-stack.opened .wax-seal {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .buttons-container {
+      position: relative;
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      min-height: 52px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      z-index: 15;
+    }
+
+    .buttons-container.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn-magic {
+      font-family: Georgia, serif;
+      font-size: 15px;
+      padding: 11px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-open {
+      background: linear-gradient(135deg, #f3d288 0%, #cfa049 55%, #9e7124 100%);
+      color: #241305;
+      border: 1px solid #fff2c6;
+      font-weight: bold;
+    }
+
+    .btn-open:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .btn-no {
+      background: rgba(24, 16, 46, 0.85);
+      color: var(--gold-light);
+      border: 1px solid rgba(232, 195, 122, 0.5);
+    }
+
+    .btn-no.evading {
+      position: fixed;
+      z-index: 40;
+      margin: 0;
+    }
+
+    .parchment {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 2;
+      width: min(92vw, 520px);
+      max-height: 76vh;
+      padding: 32px 34px;
+      border-radius: 10px;
+      background: linear-gradient(175deg, #f8ebd0 0%, var(--parchment-bg) 55%, #e8d2a2 100%);
+      color: var(--ink);
+      border: 1px solid var(--parchment-edge);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      transform: translate(-50%, -44%) scale(0.84);
+      pointer-events: none;
+      overflow-y: auto;
+      transition: opacity 0.9s ease, transform 1s ease;
+    }
+
+    .parchment.revealed {
+      z-index: 12;
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      pointer-events: auto;
+    }
+
+    .letter-title {
+      font-style: italic;
+      font-size: 32px;
+      font-weight: normal;
+      color: #6e1714;
+      text-align: center;
+      margin: 0 0 14px;
+    }
+
+    .letter-body {
+      font-size: 19px;
+      line-height: 1.7;
+      color: var(--ink);
+      white-space: pre-line;
+      outline: none;
+    }
+
+    .letter-signature {
+      margin-top: 20px;
+      font-style: italic;
+      font-size: 17px;
+      text-align: right;
+      color: #5a381e;
+    }
+
+    .letter-controls {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .btn-parchment {
+      font-family: Georgia, serif;
+      font-size: 14px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(110, 23, 20, 0.45);
+      background: rgba(110, 23, 20, 0.08);
+      color: #6e1714;
+      cursor: pointer;
+    }
+
+    .btn-collect {
+      display: none;
+      background: linear-gradient(135deg, #6b21a8, #4c1d95);
+      color: #f5d0fe;
+      border-color: #d8b4fe;
+    }
+
+    .btn-collect.show {
+      display: inline-block;
+    }
+
+    .split-shards-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+    }
+
+    .split-shard {
+      position: fixed;
+      border-radius: 6px;
+      background: linear-gradient(160deg, #9e231d 0%, var(--crimson) 55%, var(--crimson-dark) 100%);
+      border: 1px solid rgba(232, 195, 122, 0.65);
+      transition: left 0.78s ease, top 0.78s ease, width 0.78s ease, height 0.78s ease, transform 0.78s ease, opacity 0.6s ease;
+    }
+
+    .rose-container {
+      position: fixed;
+      right: 12vw;
+      top: 50%;
+      transform: translateY(-50%) scale(0.65);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 18;
+      filter: drop-shadow(0 0 24px rgba(168, 85, 247, 0.75));
+      transition: opacity 0.9s ease, transform 1s ease;
+    }
+
+    .rose-container.show {
+      opacity: 1;
+      transform: translateY(-50%) scale(1);
+    }
+
+    .purple-flame {
+      transform-origin: center bottom;
+      animation: flameFlicker 1.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: scaleY(0.94); opacity: 0.85; }
+      100% { transform: scaleY(1.06); opacity: 1; }
+    }
+
+    .sprinkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 30;
+      font-size: 14px;
+      animation: sprinkleDrift 1.9s ease-out forwards;
+    }
+
+    @keyframes sprinkleDrift {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+      20% { opacity: 1; transform: translate(var(--dx1), var(--dy1)) scale(1.15); }
+      100% { opacity: 0; transform: translate(var(--dx2), var(--dy2)) scale(0.2); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sparkle-canvas"></canvas>
+
+  <div id="dragonLayer" class="dragon-layer" aria-hidden="true">
+    <div id="dragonFlyer" class="dragon-flyer">
+      <svg class="dragon-svg" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="dragonBodyGrad" x1="20" y1="70" x2="195" y2="45" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#6b4423"/>
+            <stop offset="35%" stop-color="#b8843f"/>
+            <stop offset="70%" stop-color="#e8c37a"/>
+            <stop offset="100%" stop-color="#fff0b8"/>
+          </linearGradient>
+        </defs>
+        <g class="dragon-wing-back">
+          <path d="M88 58 C78 36, 62 18, 42 12 C52 24, 58 36, 56 48 C65 38, 72 34, 78 44 Z" fill="#b8843f" stroke="#e8c37a" stroke-width="0.7"/>
+        </g>
+        <path d="M8 82 C26 78, 42 86, 62 78 C78 72, 92 70, 108 66 C122 62, 134 52, 148 48 C158 45, 168 44, 178 40 C186 37, 194 33, 204 35 C208 36, 212 39, 214 42 C207 43, 201 42, 194 44 C200 47, 204 50, 207 53 C196 52, 187 49, 176 53 C166 57, 158 64, 144 68 C130 72, 118 79, 100 82 C82 85, 64 92, 42 90 C28 89, 16 88, 8 82 Z" fill="url(#dragonBodyGrad)" stroke="#4e2e12" stroke-width="0.9"/>
+        <g class="dragon-wing-front">
+          <path d="M98 62 C88 32, 66 10, 38 6 C50 20, 56 35, 53 50 C64 38, 74 34, 80 46 Z" fill="#e8c37a" stroke="#fff0b8" stroke-width="1"/>
+        </g>
+        <circle cx="192" cy="39.5" r="2.2" fill="#ffcf6b"/>
+      </svg>
+      <span class="dragon-trail-text">untuk Neng Avni Aprilia Mulya</span>
+    </div>
+  </div>
+
+  <audio id="bg-music" src="audio/musik-latar.mp3" loop preload="auto"></audio>
+
+  <button id="musicToggle" class="music-control" type="button" aria-label="Toggle Musik Latar">
+    <span class="eq-bars" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+    <span id="musicLabel">Musik: Off</span>
+  </button>
+
+  <main class="stage">
+    <h1 id="promptText" class="prompt-text">Ada sebuah surat untukmu...</h1>
+
+    <div id="letterStack" class="letter-stack">
+      <article id="parchment" class="parchment" aria-hidden="true">
+        <h2 id="letterTitle" class="letter-title">Untuk Jiwa yang Istimewa</h2>
+        <div id="letterBody" class="letter-body" contenteditable="false">Di bawah langit malam yang dipenuhi bintang, aku ingin menitipkan sebaris pesan sederhana namun tulus untukmu.
+
+Terima kasih telah hadir dan membawa cahaya hangat di hari-hari yang mungkin terkadang terasa berat. Setiap langkah kecilmu, senyumanmu, dan ketabahanmu adalah keajaiban yang begitu berarti.
+
+Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah karena ada kamu di dalamnya. Semoga setiap harapan baik yang kamu simpan perlahan menemukan jalannya untuk menjadi nyata.</div>
+        <div id="letterSignature" class="letter-signature">— Dengan penuh kehangatan</div>
+
+        <div class="letter-controls">
+          <button id="btnEdit" class="btn-parchment" type="button">✎ Edit Pesan</button>
+          <button id="btnCollect" class="btn-parchment btn-collect" type="button">✦ Kumpulkan</button>
+          <button id="btnClose" class="btn-parchment" type="button">↺ Tutup & Ulangi</button>
+        </div>
+      </article>
+
+      <div id="envelopeWrapper" class="envelope-wrapper">
+        <div id="envelope" class="envelope">
+          <div class="flap"></div>
+          <div class="pocket"></div>
+          <div class="wax-seal"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="buttonsContainer" class="buttons-container">
+      <button id="btnOpen" class="btn-magic btn-open" type="button">Buka Surat</button>
+      <button id="btnNo" class="btn-magic btn-no" type="button">Tidak</button>
+    </div>
+  </main>
+
+  <div id="splitShardsLayer" class="split-shards-layer" aria-hidden="true"></div>
+
+  <div id="roseContainer" class="rose-container" aria-hidden="true">
+    <svg width="220" height="280" viewBox="0 0 220 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path class="purple-flame" d="M110 8 C135 45, 168 62, 162 118 C156 148, 64 148, 58 118 C52 62, 85 45, 110 8 Z" fill="#a855f7" opacity="0.8"/>
+      <path d="M110 145 C106 185, 116 225, 108 268" stroke="#166534" stroke-width="7" stroke-linecap="round"/>
+      <path d="M74 116 C62 96, 82 78, 110 86 C138 78, 158 96, 146 116 C140 138, 80 138, 74 116 Z" fill="#7e22ce" stroke="#f3e8ff" stroke-width="0.8"/>
+      <circle cx="110" cy="112" r="14" fill="#e879f9"/>
+    </svg>
+  </div>
+
+  <script>
+    const bgMusic = document.getElementById('bg-music');
+    const musicToggle = document.getElementById('musicToggle');
+    const musicLabel = document.getElementById('musicLabel');
+
+    let isMusicPlaying = false;
+    let audioCtx = null;
+    let synthTimer = null;
+
+    const melodyNotes = [392.00, 523.25, 622.25, 587.33, 523.25, 783.99, 698.46, 587.33, 523.25, 622.25, 587.33, 493.88, 523.25, 392.00];
+    let noteIndex = 0;
+
+    function playSynthNote() {
+      if (!audioCtx || !isMusicPlaying) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(melodyNotes[noteIndex % melodyNotes.length], now);
+      noteIndex++;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.4);
+    }
+
+    function startSynthFallback() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (synthTimer) return;
+      playSynthNote();
+      synthTimer = setInterval(playSynthNote, 780);
+    }
+
+    function stopSynthFallback() {
+      if (synthTimer) {
+        clearInterval(synthTimer);
+        synthTimer = null;
+      }
+    }
+
+    function startBackgroundMusic() {
+      if (isMusicPlaying) return;
+      isMusicPlaying = true;
+      musicToggle.classList.add('playing');
+      musicLabel.textContent = 'Musik: On';
+      stopSynthFallback();
+
+      if (bgMusic) {
+        if (!bgMusic.currentSrc) {
+          bgMusic.src = 'audio/musik-latar.mp3';
+          bgMusic.load();
+        }
+        bgMusic.muted = false;
+        bgMusic.volume = 0.8;
+        const p = bgMusic.play();
+        if (p && p.catch) {
+          p.catch(() => startSynthFallback());
+        }
+      } else {
+        startSynthFallback();
+      }
+    }
+
+    function stopBackgroundMusic() {
+      isMusicPlaying = false;
+      musicToggle.classList.remove('playing');
+      musicLabel.textContent = 'Musik: Off';
+      if (bgMusic) bgMusic.pause();
+      stopSynthFallback();
+    }
+
+    musicToggle.addEventListener('click', () => {
+      if (isMusicPlaying) stopBackgroundMusic();
+      else startBackgroundMusic();
+    });
+
+    const canvas = document.getElementById('sparkle-canvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function initStars() {
+      stars = [];
+      const count = Math.min(120, Math.floor((canvas.width * canvas.height) / 9000));
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 2 + 0.4,
+          alpha: Math.random(),
+          speed: Math.random() * 0.02 + 0.005,
+          driftY: Math.random() * 0.18 + 0.04,
+          hue: Math.random() > 0.25 ? 42 : 270
+        });
+      }
+    }
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initStars();
+    }
+
+    function drawSparkles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        s.alpha += s.speed;
+        if (s.alpha > 1 || s.alpha < 0.1) s.speed = -s.speed;
+        s.y -= s.driftY;
+        if (s.y < -5) {
+          s.y = canvas.height + 5;
+          s.x = Math.random() * canvas.width;
+        }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${s.hue}, 90%, 82%, ${Math.max(0, s.alpha)})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(drawSparkles);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    drawSparkles();
+
+    const stage = document.querySelector('.stage');
+    const letterStack = document.getElementById('letterStack');
+    const envelopeWrapper = document.getElementById('envelopeWrapper');
+    const promptText = document.getElementById('promptText');
+    const buttonsContainer = document.getElementById('buttonsContainer');
+    const btnOpen = document.getElementById('btnOpen');
+    const btnNo = document.getElementById('btnNo');
+    const parchment = document.getElementById('parchment');
+    const letterBody = document.getElementById('letterBody');
+    const btnEdit = document.getElementById('btnEdit');
+    const btnCollect = document.getElementById('btnCollect');
+    const btnClose = document.getElementById('btnClose');
+    const splitShardsLayer = document.getElementById('splitShardsLayer');
+    const roseContainer = document.getElementById('roseContainer');
+    const dragonFlyer = document.getElementById('dragonFlyer');
+
+    let isLetterOpen = false;
+    let isSplitting = false;
+    let isCollected = false;
+    let sprinkleInterval = null;
+    let collectBtnTimer = null;
+    let sequenceTimers = [];
+    let activeShards = [];
+
+    function scheduleTimer(fn, delay) {
+      const id = setTimeout(fn, delay);
+      sequenceTimers.push(id);
+      return id;
+    }
+
+    function clearSequenceTimers() {
+      sequenceTimers.forEach((id) => clearTimeout(id));
+      sequenceTimers = [];
+      clearTimeout(collectBtnTimer);
+      collectBtnTimer = null;
+    }
+
+    setTimeout(() => {
+      envelopeWrapper.classList.add('floating');
+      promptText.classList.add('show');
+      buttonsContainer.classList.add('show');
+    }, 1200);
+
+    setTimeout(() => {
+      if (dragonFlyer) dragonFlyer.classList.add('animate');
+    }, 2000);
+
+    function moveNoButton() {
+      const padding = 24;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const btnWidth = btnNo.offsetWidth || 110;
+      const btnHeight = btnNo.offsetHeight || 44;
+      const newX = Math.floor(Math.random() * Math.max(10, vw - btnWidth - padding * 2)) + padding;
+      const newY = Math.floor(Math.random() * Math.max(10, vh - btnHeight - padding * 2)) + padding;
+      btnNo.classList.add('evading');
+      btnNo.style.left = `${newX}px`;
+      btnNo.style.top = `${newY}px`;
+    }
+
+    btnNo.addEventListener('mouseenter', moveNoButton);
+    btnNo.addEventListener('click', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    function spawnSprinkleBurst(count = 1) {
+      if (!isLetterOpen) return;
+      const rect = parchment.getBoundingClientRect();
+      const symbols = ['✦', '✧', '✨', '•'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'sprinkle';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.color = '#fff0b8';
+        el.style.left = `${rect.left + Math.random() * rect.width}px`;
+        el.style.top = `${rect.top + Math.random() * rect.height}px`;
+        el.style.setProperty('--dx1', `${(Math.random() - 0.5) * 35}px`);
+        el.style.setProperty('--dy1', `${-15 - Math.random() * 20}px`);
+        el.style.setProperty('--dx2', `${(Math.random() - 0.5) * 50}px`);
+        el.style.setProperty('--dy2', `${-35 - Math.random() * 35}px`);
+        document.body.appendChild(el);
+        el.addEventListener('animationend', () => el.remove());
+      }
+    }
+
+    function clearShards() {
+      splitShardsLayer.innerHTML = '';
+      activeShards = [];
+    }
+
+    function makeShardElement(left, top, width, height, rot = 0) {
+      const el = document.createElement('div');
+      el.className = 'split-shard';
+      el.style.left = `${left}px`;
+      el.style.top = `${top}px`;
+      el.style.width = `${width}px`;
+      el.style.height = `${height}px`;
+      el.style.transform = `rotate(${rot}deg)`;
+      splitShardsLayer.appendChild(el);
+      return el;
+    }
+
+    function splitShardIntoTwo(shardData, generation) {
+      const { el, left, top, width, height, rot } = shardData;
+      const splitHorizontal = generation % 2 === 1;
+      const gap = 16 + generation * 10;
+      let aLeft, aTop, aWidth, aHeight, aRot, bLeft, bTop, bWidth, bHeight, bRot;
+
+      if (splitHorizontal) {
+        aWidth = bWidth = Math.max(14, width / 2 - 2);
+        aHeight = bHeight = height;
+        aLeft = Math.max(12, left - gap);
+        bLeft = Math.min(window.innerWidth - bWidth - 12, left + width / 2 + gap);
+        aTop = bTop = Math.max(12, top);
+        aRot = rot - 14;
+        bRot = rot + 14;
+      } else {
+        aWidth = bWidth = width;
+        aHeight = bHeight = Math.max(12, height / 2 - 2);
+        aTop = Math.max(12, top - gap);
+        bTop = Math.min(window.innerHeight - bHeight - 12, top + height / 2 + gap);
+        aLeft = bLeft = Math.max(12, left);
+        aRot = rot + 12;
+        bRot = rot - 12;
+      }
+
+      requestAnimationFrame(() => {
+        el.style.left = `${aLeft}px`;
+        el.style.top = `${aTop}px`;
+        el.style.width = `${aWidth}px`;
+        el.style.height = `${aHeight}px`;
+        el.style.transform = `rotate(${aRot}deg)`;
+      });
+
+      const elB = makeShardElement(
+        splitHorizontal ? left + width / 2 : left,
+        splitHorizontal ? top : top + height / 2,
+        bWidth,
+        bHeight,
+        rot
+      );
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          elB.style.left = `${bLeft}px`;
+          elB.style.top = `${bTop}px`;
+          elB.style.width = `${bWidth}px`;
+          elB.style.height = `${bHeight}px`;
+          elB.style.transform = `rotate(${bRot}deg)`;
+        });
+      });
+
+      return [
+        { el, left: aLeft, top: aTop, width: aWidth, height: aHeight, rot: aRot },
+        { el: elB, left: bLeft, top: bTop, width: bWidth, height: bHeight, rot: bRot }
+      ];
+    }
+
+    function runBinaryTearSequence(maxGenerations = 3) {
+      clearShards();
+      const rect = envelopeWrapper.getBoundingClientRect();
+      const initialEl = makeShardElement(rect.left, rect.top, rect.width, rect.height, 0);
+      let currentList = [{ el: initialEl, left: rect.left, top: rect.top, width: rect.width, height: rect.height, rot: 0 }];
+      activeShards = currentList;
+
+      for (let gen = 1; gen <= maxGenerations; gen++) {
+        scheduleTimer(() => {
+          const nextList = [];
+          currentList.forEach((item) => nextList.push(...splitShardIntoTwo(item, gen)));
+          currentList = nextList;
+          activeShards = currentList;
+        }, (gen - 1) * 2800);
+      }
+    }
+
+    btnOpen.addEventListener('click', () => {
+      if (isLetterOpen || isSplitting) return;
+      isSplitting = true;
+      isCollected = false;
+      clearSequenceTimers();
+      clearInterval(sprinkleInterval);
+      startBackgroundMusic();
+
+      promptText.classList.remove('show');
+      buttonsContainer.classList.remove('show');
+      btnNo.style.display = 'none';
+
+      envelopeWrapper.classList.remove('floating');
+      envelopeWrapper.classList.add('hidden-for-split');
+      runBinaryTearSequence(3);
+
+      scheduleTimer(() => {
+        letterStack.classList.add('opened');
+        parchment.classList.add('revealed');
+        parchment.setAttribute('aria-hidden', 'false');
+        isLetterOpen = true;
+        isSplitting = false;
+
+        spawnSprinkleBurst(18);
+        sprinkleInterval = setInterval(() => spawnSprinkleBurst(2), 450);
+
+        collectBtnTimer = setTimeout(() => {
+          btnCollect.classList.add('show');
+        }, 5000);
+      }, 10000);
+    });
+
+    btnCollect.addEventListener('click', () => {
+      if (isCollected) return;
+      isCollected = true;
+      btnCollect.classList.remove('show');
+      stage.classList.add('shifted');
+
+      const targetX = window.innerWidth * 0.58;
+      const targetY = window.innerHeight * 0.5;
+
+      activeShards.forEach((shard, idx) => {
+        requestAnimationFrame(() => {
+          shard.el.style.left = `${targetX - 10}px`;
+          shard.el.style.top = `${targetY - 10}px`;
+          shard.el.style.width = '20px';
+          shard.el.style.height = '20px';
+          shard.el.style.transform = `rotate(${idx * 45}deg) scale(0.4)`;
+          shard.el.style.opacity = '0';
+        });
+      });
+
+      scheduleTimer(() => {
+        roseContainer.classList.add('show');
+        roseContainer.setAttribute('aria-hidden', 'false');
+        spawnSprinkleBurst(16);
+      }, 950);
+    });
+
+    btnEdit.addEventListener('click', () => {
+      const isEditing = letterBody.getAttribute('contenteditable') === 'true';
+      if (!isEditing) {
+        letterBody.setAttribute('contenteditable', 'true');
+        letterBody.focus();
+        btnEdit.textContent = '✓ Simpan Pesan';
+      } else {
+        letterBody.setAttribute('contenteditable', 'false');
+        btnEdit.textContent = '✎ Edit Pesan';
+      }
+    });
+
+    btnClose.addEventListener('click', () => {
+      isLetterOpen = false;
+      isSplitting = false;
+      isCollected = false;
+      clearInterval(sprinkleInterval);
+      clearSequenceTimers();
+
+      letterBody.setAttribute('contenteditable', 'false');
+      btnEdit.textContent = '✎ Edit Pesan';
+      btnCollect.classList.remove('show');
+      parchment.classList.remove('revealed');
+      parchment.setAttribute('aria-hidden', 'true');
+      letterStack.classList.remove('opened');
+      stage.classList.remove('shifted');
+      roseContainer.classList.remove('show');
+      roseContainer.setAttribute('aria-hidden', 'true');
+      clearShards();
+
+      setTimeout(() => {
+        envelopeWrapper.classList.remove('hidden-for-split');
+        envelopeWrapper.classList.add('floating');
+        btnNo.classList.remove('evading');
+        btnNo.style.left = '';
+        btnNo.style.top = '';
+        btnNo.style.display = '';
+        promptText.classList.add('show');
+        buttonsContainer.classList.add('show');
+      }, 500);
+    });
+  </script>
+</body>
+</html>
