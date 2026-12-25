@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="images/gift.png" type="image/x-icon">
   <title>Surat Magis & FLOWERS</title>
   <style>
     :root {
@@ -44,23 +45,24 @@
       z-index: 1;
     }
 
-    /* Naga Melintas & Trail Tulisan di Latar Belakang */
+    /* Naga Melintas & Trail Tulisan — selalu di belakang surat */
     .dragon-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
       overflow: hidden;
-      z-index: 3;
+      z-index: 2;
     }
 
     .dragon-flyer {
-      position: fixed;
-      top: 14%;
+      position: absolute;
+      top: 10%;
       left: -460px;
       display: inline-flex;
       align-items: center;
       gap: 10px;
       opacity: 0;
+      z-index: 2;
       filter: drop-shadow(0 0 16px rgba(232, 195, 122, 0.85));
     }
 
@@ -94,12 +96,12 @@
     }
 
     @keyframes dragonFlight {
-      0% { left: -460px; top: 18%; opacity: 0; }
+      0% { left: -460px; top: 12%; opacity: 0; }
       8% { opacity: 1; }
-      35% { top: 10%; }
-      65% { top: 20%; }
+      35% { top: 8%; }
+      65% { top: 14%; }
       92% { opacity: 1; }
-      100% { left: calc(100vw + 120px); top: 14%; opacity: 0; }
+      100% { left: calc(100vw + 120px); top: 10%; opacity: 0; }
     }
 
     @keyframes dragonBob {
@@ -160,7 +162,7 @@
       50% { height: 12px; opacity: 1; }
     }
 
-    /* Stage Utama (di atas naga latar belakang) */
+    /* Stage Utama — di atas naga */
     .stage {
       position: relative;
       z-index: 10;
@@ -206,7 +208,7 @@
 
     .envelope-wrapper {
       position: relative;
-      z-index: 4;
+      z-index: 14;
       width: min(82vw, 340px);
       height: min(54vw, 220px);
       cursor: pointer;
@@ -363,7 +365,7 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      z-index: 2;
+      z-index: 12;
       width: min(92vw, 480px);
       max-height: 78vh;
       padding: 30px 32px;
@@ -380,7 +382,7 @@
     }
 
     .parchment.revealed {
-      z-index: 12;
+      z-index: 16;
       opacity: 1;
       transform: translate(-50%, -50%) scale(1);
       pointer-events: auto;
@@ -448,7 +450,7 @@
     }
 
     /* ==========================================
-       FLOWERS: 5 Bunga Rapat (Menambah 2 Bunga di Antara Bunga yang Ada)
+       FLOWERS: Struktur Bunga + Sisipan Bunga Rapat
        ========================================== */
     .flowers-panel {
       position: fixed;
@@ -506,7 +508,6 @@
       --fl-speed: 0.8s;
     }
 
-    /* 3 bunga utama di kiri (22%), tengah (50%), kanan (78%) + 2 bunga sisipan di antaranya (36% & 64%) */
     .flower--1 {
       left: 50%;
       transform: translateX(-50%);
@@ -560,7 +561,6 @@
     .flower--3 .flower__line__leaf--3 { animation: blooming-leaf-left var(--fl-speed) 1.8s backwards; }
     .flower--3 .flower__line__leaf--4 { animation: blooming-leaf-left var(--fl-speed) 1.6s backwards; }
 
-    /* Bunga ke-4: di antara bunga kiri (22%) dan bunga tengah (50%) */
     .flower--4 {
       left: 36%;
       transform: translateX(-50%) rotate(11deg) scale(0.78);
@@ -578,7 +578,6 @@
     .flower--4 .flower__line__leaf--3 { animation: blooming-leaf-left var(--fl-speed) 1.6s backwards; }
     .flower--4 .flower__line__leaf--4 { animation: blooming-leaf-left var(--fl-speed) 1.4s backwards; }
 
-    /* Bunga ke-5: di antara bunga tengah (50%) dan bunga kanan (78%) */
     .flower--5 {
       left: 64%;
       transform: translateX(-50%) rotate(-11deg) scale(0.76);
@@ -1095,6 +1094,7 @@
 <body>
   <canvas id="sparkle-canvas"></canvas>
 
+  <!-- Naga di Latar Belakang (z-index: 2, di bawah .stage z-index: 10) -->
   <div id="dragonLayer" class="dragon-layer" aria-hidden="true">
     <div id="dragonFlyer" class="dragon-flyer">
       <svg class="dragon-svg" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1163,6 +1163,7 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
     </div>
   </main>
 
+  <!-- Flower (Struktur dari kode bunga + sisipan bunga agar rapat) -->
   <div id="roseContainer" class="flowers-panel" aria-hidden="true">
     <div class="flowers">
       <div class="flower flower--1">
@@ -1242,7 +1243,6 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
         </div>
       </div>
 
-      <!-- Bunga ke-4 di antara kiri & tengah -->
       <div class="flower flower--4">
         <div class="flower__leafs flower__leafs--4">
           <div class="flower__leaf flower__leaf--1"></div>
@@ -1264,7 +1264,6 @@ Jangan pernah ragu pada dirimu sendiri. Dunia ini selalu terasa lebih indah kare
         </div>
       </div>
 
-      <!-- Bunga ke-5 di antara tengah & kanan -->
       <div class="flower flower--5">
         <div class="flower__leafs flower__leafs--5">
           <div class="flower__leaf flower__leaf--1"></div>
